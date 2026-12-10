@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Vista Hotel &amp; Events Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== STYLES: colours, layout, popups, admin look ===== */
+  :root {
+    --bg: #F8F6F0;
+    --paper: #FFFFFF;
+    --forest: #243F38;
+    --forest-2: #2F5149;
+    --sage: #E8EEE4;
+    --ink: #1F2A26;
+    --muted: #5C6763;
+    --line: #DCD8CB;
+    --gold: #8C6A3F;
+    --red: #9B3B2E;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--ink); background: var(--bg); min-height: 100vh; }
+  a { color: var(--forest); }
+  button, input, select, textarea { font-family: inherit; font-size: 13.5px; }
+  .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--forest); line-height: 1.22; }
+  h1 { font-size: 32px; margin-bottom: 10px; }
+  h2 { font-size: 26px; margin-bottom: 10px; }
+  h3 { font-size: 19px; margin-bottom: 6px; }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .lead { font-size: 14.5px; color: var(--muted); max-width: 680px; }
+  .section { padding: 54px 0; }
+  .divider { height: 1px; background: var(--line); margin: 28px 0; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--forest); color: #fff; border: none; padding: 10px 18px; cursor: pointer; font-size: 13.5px; font-weight: 500; text-decoration: none; }
+  .btn:hover { background: var(--forest-2); }
+  .btn.outline { background: transparent; color: var(--forest); border: 1px solid var(--forest); }
+  .btn.outline:hover { background: var(--forest); color: #fff; }
+  .btn.small { padding: 6px 11px; font-size: 12.5px; }
+  .btn.danger { background: var(--red); }
+  .btn.block { width: 100%; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .topbar { background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--forest); }
+  .brand-box { width: 36px; height: 36px; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 15px; color: var(--forest); }
+  .brand-name { font-family: var(--serif); font-size: 17px; letter-spacing: 1px; line-height: 1; }
+  .brand-sub { font-size: 9.5px; letter-spacing: 2px; color: var(--muted); margin-top: 3px; }
+  .nav { display: flex; gap: 20px; align-items: center; }
+  .nav a { text-decoration: none; color: var(--ink); font-size: 13.5px; padding: 4px 0; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.active { border-bottom-color: var(--gold); }
+  .nav .pill { border: 1px solid var(--forest); padding: 6px 13px; color: var(--forest); }
+  .nav .pill:hover { background: var(--forest); color: #fff; border-bottom-color: transparent; }
+
+  /* BACKGROUND PHOTO PLACEHOLDER: put your photo at images/hero-bg.jpg. Until then the green shows. */
+  .hero { position: relative; min-height: 540px; background: linear-gradient(to right, rgba(36,63,56,0.7) 0%, rgba(36,63,56,0.5) 25%, rgba(36,63,56,0) 50%), url('images/hero.jpg') center / cover no-repeat, #5A6F66; color: #fff; overflow: hidden; }
+  /* Green wash: only behind the letters, fading in from the middle and reaching the bottom, so the top of the photo stays bright */
+  .hero-letters { position: absolute; left: clamp(20px, 7vw, 110px); top: 50%; transform: translateY(-50%); z-index: 1; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .hero-letters span { width: 42px; height: 42px; border: 1px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 17px; font-weight: 700; background: transparent; }
+  .hero-letters .gap { height: 7px; border: none; background: none; }
+  /* Scrollable text box: sits right beside the B-E-L-L-A letters, centred on them. Adjust the +70px to move it closer or further. */
+  .hero-side { position: absolute; left: calc(clamp(20px, 7vw, 110px) + 70px); top: 50%; transform: translateY(-50%); width: 340px; grid-column: 2; }
+  .hero-inner { display: grid; grid-template-columns: 84px 255px 1fr; gap: 22px; align-items: end; min-height: 540px; padding: 0 0 48px; }
+  .hero-side { background: rgba(36,63,56,0.62); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.22); padding: 13px 15px; max-height: 130px; overflow-y: auto; font-size: 12px; line-height: 1.5; }
+  .hero-side::-webkit-scrollbar { width: 4px; }
+  .hero-side::-webkit-scrollbar-thumb { background: #E9D9B8; }
+  .hero-side h3 { color: #fff; font-size: 14.5px; margin-bottom: 5px; }
+  .hero-side p + p { margin-top: 7px; }
+  .rating { position: absolute; right: 28px; bottom: 20px; background: #fff; color: var(--ink); padding: 9px 13px; font-size: 11.5px; }
+  .rating strong { font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--forest); display: block; }
+
+  .searchbar { background: #fff; border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr auto; margin-top: -34px; position: relative; z-index: 2; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .searchbar > div { padding: 12px 16px; border-right: 1px solid var(--line); }
+  .searchbar label { display: block; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .searchbar input, .searchbar select { width: 100%; border: none; background: transparent; font-size: 13.5px; color: var(--ink); padding: 0; }
+  .searchbar input:focus, .searchbar select:focus { outline: none; }
+  .searchbar .btn { border-radius: 0; height: 100%; padding: 0 22px; }
+
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+  .room { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .room-photo { height: 165px; background: linear-gradient(135deg, #C9B99A, #8C7B5E); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: var(--serif); font-size: 15px; font-style: italic; }
+  .room-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .room-meta { font-size: 13px; color: var(--muted); }
+  .room-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; gap: 8px; }
+  .price { font-family: var(--serif); font-size: 20px; color: var(--ink); }
+  .price small { font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: center; }
+  .about-photo { height: 300px; background: linear-gradient(135deg, #B9AE95, #6E8077); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 15px; padding: 18px; text-align: center; }
+  .history { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .history p { margin-top: 6px; font-size: 13.5px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .gallery figure .tile { height: 195px; background: linear-gradient(135deg, #C9B99A, #6E8077); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 15px; text-align: center; padding: 12px; }
+  .gal-tile { border: none; padding: 0; width: 100%; cursor: pointer; font: inherit; position: relative; }
+  .gal-tile span { position: absolute; left: 12px; bottom: 12px; background: rgba(36,63,56,0.85); color: #fff; padding: 5px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .gal-tile:hover span { background: #243F38; }
+  .gallery figcaption { margin-top: 8px; font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+
+  .policies { background: var(--forest); color: #fff; padding: 26px 0; width: 100%; }
+  .policies h2 { color: #fff; font-size: 21px; margin-bottom: 6px; }
+  .policies .kicker { color: #E9D9B8; font-size: 10.5px; margin-bottom: 4px; }
+  .policy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
+  .policy-grid h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .policy-grid p { color: #D9E4DE; font-size: 12px; line-height: 1.5; }
+  .policies .note { margin-top: 12px; font-size: 11.5px; color: #C7D6CF; }
+
+  .footer { padding: 20px 0; border-top: 1px solid var(--line); background: var(--bg); }
+  .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted); }
+  .footer-brand { font-family: var(--serif); font-size: 15px; color: var(--forest); letter-spacing: 1px; }
+
+  .book-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; margin-top: 22px; }
+  .card { background: #fff; border: 1px solid var(--line); padding: 20px; }
+  .card + .card { margin-top: 14px; }
+  .card h3 { display: flex; align-items: baseline; gap: 10px; font-size: 17px; }
+  .card h3 span { font-family: var(--sans); font-size: 12px; color: var(--gold); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 12.5px; font-weight: 500; margin-bottom: 5px; }
+  input, select, textarea { width: 100%; padding: 9px 11px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--forest); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .agree { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; font-weight: 400; margin: 0; }
+  .agree input { width: auto; margin-top: 3px; }
+  .summary { background: #fff; border: 1px solid var(--line); padding: 20px; position: sticky; top: 82px; }
+  .summary .photo { height: 130px; background: linear-gradient(135deg, #C9B99A, #8C7B5E); color: #fff; display: flex; align-items: center; justify-content: center; font-style: italic; font-family: var(--serif); margin-bottom: 12px; font-size: 13.5px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 13px; }
+  .row.muted-row { color: var(--muted); }
+  .row.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 14.5px; font-weight: 600; }
+  .total-big { font-family: var(--serif); font-size: 22px; color: var(--forest); }
+  .alert { padding: 11px 14px; margin-top: 12px; font-size: 13px; }
+  .alert.error { background: #F6E3DE; color: var(--red); border: 1px solid var(--red); }
+  .alert.info { background: var(--sage); color: var(--forest); border: 1px solid #CFDCCB; }
+  .avail { font-size: 13px; margin-top: 8px; min-height: 18px; }
+  .avail.ok { color: var(--forest); }
+  .avail.bad { color: var(--red); }
+  .confirm { display: none; background: #fff; border: 1px solid var(--forest); padding: 24px; text-align: center; margin-top: 18px; }
+  .confirm .ref { font-family: var(--serif); font-size: 24px; color: var(--forest); letter-spacing: 2px; margin: 8px 0; }
+  .qr-box { margin: 16px auto 0; max-width: 240px; border: 1px dashed var(--forest); padding: 14px; }
+  .qr-placeholder { width: 160px; height: 160px; margin: 0 auto 8px; border: 2px solid var(--forest); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; padding: 8px; }
+  .qr-placeholder strong { font-family: var(--serif); font-size: 18px; font-weight: 400; }
+
+  .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+  th { font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); font-weight: 600; background: #FBFAF6; }
+  td small { display: block; color: var(--muted); font-size: 12px; }
+  .badge { display: inline-block; padding: 2px 8px; font-size: 12px; border: 1px solid; }
+  .b-pending { color: #8C6A3F; border-color: #8C6A3F; background: #FBF5EA; }
+  .b-approved { color: var(--forest); border-color: var(--forest); background: var(--sage); }
+  .b-cancelled { color: var(--red); border-color: var(--red); background: #F9ECE9; }
+  .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .empty { text-align: center; color: var(--muted); padding: 24px; }
+
+  .login-wrap { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); }
+  .login-photo {
+    position: relative;
+    background: linear-gradient(to right, rgba(36,63,56,0.65) 0%, rgba(36,63,56,0.35) 40%, rgba(36,63,56,0.05) 100%), url('images/Login_4.jpg') center / cover no-repeat, #243F38;
+    color: #fff;
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+  .login-photo .brand-box { border-color: #E9D9B8; color: #fff; }
+  .login-photo .brand-name { color: #fff; }
+  .login-photo .brand-sub { color: #D9E4DE; }
+  .login-letters-stage {
+    position: absolute;
+    left: clamp(20px, 7vw, 110px);
+    top: 55%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  .login-letters {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    transform: none;
+  }
+  .login-letters span {
+    width: 50px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    background: rgba(36,63,56,0.35);
+  }
+  .login-letters .gap { height: 7px; border: none; }
+
+  .login-form-side { padding: 32px 36px; display: flex; flex-direction: column; justify-content: center; max-width: 460px; width: 100%; margin: 0 auto; }
+  .login-form-side .stack { display: grid; gap: 12px; margin-top: 14px; }
+  .login-form-side .btn { width: 100%; margin-top: 4px; }
+  .login-links { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+  .login-links a { text-decoration: none; }
+  .login-foot { margin-top: 20px; font-size: 12px; color: var(--muted); }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(20,32,28,0.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+  .modal { background: #fff; width: 100%; max-width: 480px; max-height: 80vh; display: flex; flex-direction: column; border-top: 3px solid var(--forest); box-shadow: 0 18px 50px rgba(0,0,0,0.25); }
+  .modal-head { padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }
+  .modal-head h3 { font-size: 22px; margin: 0; }
+  .modal-body { padding: 14px 22px; overflow-y: auto; font-size: 14px; line-height: 1.6; color: var(--ink); }
+  .terms-list { padding-left: 20px; }
+  .terms-list li { margin-bottom: 10px; }
+  .modal-foot { padding: 14px 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .modal-foot .hint { margin: 0; }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .settings-form { display: grid; gap: 12px; }
+  .brand-box { overflow: hidden; }
+  .brand-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #C9B99A; color: #243F38; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 6px; }
+  .star { background: none; border: 0; font-size: 22px; color: #cfcab9; cursor: pointer; padding: 0 2px; }
+  .star.on { color: #C9A24A; }
+  .rate-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rate-sec { font-family: var(--serif); color: var(--forest); margin: 14px 0 4px; font-size: 16px; }
+  .pay-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pay-tabs button { background: #fff; border: 1px solid var(--forest); color: var(--forest); padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  .pay-tabs button.on { background: var(--forest); color: #fff; }
+  .pay-stamp { display: inline-block; margin-top: 6px; padding: 3px 9px; border: 2px solid; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-2deg); }
+  .pay-stamp.full { color: #2E7D4F; border-color: #2E7D4F; }
+  .pay-stamp.down { color: #8C6B2F; border-color: #8C6B2F; }
+  #payTable tbody td { vertical-align: middle; }
+  .modal.wide { max-width: 640px; }
+  .room-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .room-gallery img, .room-gallery .slot { width: 100%; height: 130px; object-fit: cover; display: block; }
+  .room-gallery .slot { background: linear-gradient(135deg, #C9B99A, #8C7B5E); color: #fff; display: flex; align-items: center; justify-content: center; font-style: italic; font-family: var(--serif); font-size: 13px; text-align: center; padding: 8px; }
+  .room-facts { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .room-facts td { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: top; }
+  .room-facts td:first-child { color: var(--muted); width: 42%; }
+  .room-list { padding-left: 18px; }
+  .room-section { font-family: var(--serif); font-size: 16px; color: var(--forest); margin: 14px 0 4px; }
+  .mine-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+
+  .admin { display: grid; grid-template-columns: 210px 1fr; min-height: 100vh; }
+  .side { background: var(--forest); color: #fff; padding: 24px 18px; display: flex; flex-direction: column; gap: 20px; }
+  .side .brand-name { color: #fff; }
+  .side .brand-sub { color: #C7D6CF; }
+  .side .brand-box { border-color: #E9D9B8; color: #fff; }
+  .side-nav { display: flex; flex-direction: column; gap: 4px; }
+  .side-nav button { display: flex; align-items: center; gap: 10px; background: transparent; border: none; color: #E4ECE8; text-align: left; padding: 8px 11px; font-size: 13px; cursor: pointer; }
+  .side-nav .ico { flex: none; }
+  .side-profile { display: block; width: 100%; margin-bottom: 8px; background: transparent; color: #E4ECE8; border: 1px solid rgba(255,255,255,0.35); padding: 8px; font-size: 13px; cursor: pointer; }
+  .side-profile:hover { background: rgba(255,255,255,0.08); }
+  .side-nav button:hover { background: rgba(255,255,255,0.08); }
+  .side-nav button.on { background: #C9DFB8; color: var(--forest); }
+  .side-foot { margin-top: auto; font-size: 12.5px; color: #C7D6CF; }
+  .side-foot button { background: transparent; color: #fff; border: 1px solid #fff; padding: 7px 10px; cursor: pointer; margin-top: 8px; width: 100%; font-size: 12.5px; }
+  .admin-main { padding: 24px 32px; }
+  .admin-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat { background: #fff; border: 1px solid var(--line); padding: 16px; }
+  .stat .label { font-size: 12px; color: var(--muted); }
+  .stat .num { font-family: var(--serif); font-size: 24px; color: var(--forest); margin-top: 4px; }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+  .panel-head h3 { font-size: 20px; margin: 0; }
+  .admin-note { font-size: 13px; color: var(--muted); }
+  .admin-tabs { display: none; }
+
+  @media (max-width: 960px) {
+    .wrap { padding: 0 18px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 14px; padding: 32px 0 70px; min-height: 0; }
+    .hero-letters { left: 10px; gap: 4px; }
+    .hero-inner { padding-left: 52px; }
+    .hero-side { grid-column: auto; position: static; transform: none; width: auto; }
+    .hero-letters span { width: 28px; height: 28px; font-size: 13px; }
+    .hero-letters .gap { display: none; }
+    .hero-side { max-height: 145px; }
+    .rating { position: static; margin-top: 12px; display: inline-block; }
+    .searchbar { grid-template-columns: 1fr; margin-top: -36px; }
+    .searchbar > div { border-right: none; border-bottom: 1px solid var(--line); }
+    .searchbar .btn { padding: 12px; }
+    .rooms, .gallery, .policy-grid { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; gap: 24px; }
+    .about-photo { height: 210px; }
+    .book-grid { grid-template-columns: 1fr; }
+    .summary { position: static; }
+    .policies { padding: 22px 0; }
+    .login-wrap { grid-template-columns: 1fr; }
+    .login-photo { min-height: 420px; padding: 22px; }
+    .login-letters-stage { padding: 16px 0 4px; }
+    .login-letters { transform: none; flex-direction: column; gap: 4px; }
+    .login-letters span { width: 32px; height: 32px; font-size: 14px; }
+    .login-letters .gap { display: none; }
+    .login-form-side { padding: 24px 18px; }
+    .admin { grid-template-columns: 1fr; }
+    .side { flex-direction: column; padding: 16px; gap: 10px; }
+    .side-nav { display: none; }
+    .side-foot { display: none; }
+    .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .admin-tabs button { background: var(--forest); color: #fff; border: 1px solid var(--forest); padding: 7px 11px; font-size: 12.5px; cursor: pointer; }
+    .admin-tabs button.on { background: #C9DFB8; color: var(--forest); }
+    .admin-main { padding: 18px 14px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .nav { gap: 12px; }
+    .nav a { font-size: 12.5px; }
+    .topbar-inner { height: auto; padding: 10px 0; flex-direction: column; }
+    .nav { flex-wrap: wrap; justify-content: center; }
+    .form-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 22px; }
+  }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: 1fr; }
+    .card { padding: 16px; }
+  }
+
+/* ===== PORTAL SPLIT: each HTML file shows only its own system ===== */
+body[data-portal="guest"] .admin, body[data-portal="guest"] #linkToAdminRegister { display: none !important; }
+body[data-portal="admin"] header.topbar, body[data-portal="admin"] #page-home,
+body[data-portal="admin"] #page-book, body[data-portal="admin"] #page-mine,
+body[data-portal="admin"] #linkToRegister, body[data-portal="admin"] footer { display: none !important; }
+.pw-wrap{position:relative}.pw-wrap input{padding-right:44px}.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:16px;color:#6b6b6b;padding:4px;width:auto;margin:0}.side-user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .side-user .avatar { width: 28px; height: 28px; font-size: 11px; margin: 0; }
+  .side-user #adminWho { font-size: 12.5px; }
+  .side-menu { margin-top: 10px; background: rgba(255,255,255,.06); padding: 8px 0; }
+  .side-menu-email { font-size: 11px; color: #C7D6CF; padding: 4px 12px 8px; word-break: break-all; }
+  .side-menu button { display: block; width: 100%; background: transparent; color: #fff; border: 0; text-align: left; padding: 8px 12px; font-size: 12.5px; cursor: pointer; margin: 0; }
+  .side-menu button:hover { background: rgba(255,255,255,.08); }
+</style>
+</head>
+<body data-portal="admin">
+
+<!-- log in -->
+<section class="view" id="login">
+  <div class="login-wrap">
+    <div class="login-photo">
+      <div>
+        <div class="brand">
+          <div class="brand-box"><img src="images/logo.png" alt="Bella Vista logo" onerror="this.parentNode.textContent='BV'"></div>
+          <div><div class="brand-name">BELLA VISTA</div><div class="brand-sub">HOTEL &amp; EVENTS PLACE</div></div>
+        </div>
+      </div>
+
+      <div class="login-letters-stage">
+        <div class="login-letters" aria-label="Bella Vista">
+          <span>B</span><span>E</span><span>L</span><span>L</span><span>A</span>
+          <span class="gap"></span>
+          <span>V</span><span>I</span><span>S</span><span>T</span><span>A</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="kicker" style="margin-top:18px">Bella Vista account</div>
+      <h2 id="loginTitle">Welcome back.</h2>
+      <p class="muted" id="loginSub">Sign in with your account credentials to continue.</p>
+
+      <div id="loginError" class="alert error" style="display:none"></div>
+      <div id="loginInfo" class="alert info" style="display:none"></div>
+
+      <form id="loginForm" class="stack">
+        <div>
+          <label for="loginId">Email address</label>
+          <input id="loginId" type="text" required autocomplete="username" placeholder="guest@example.com">
+        </div>
+        <div>
+          <label for="loginPass">Password</label>
+          <div class="pw-wrap"><input id="loginPass" type="password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="Show or hide password">&#128065;</button></div>
+        </div>
+        <button class="btn" type="submit">Sign in &rarr;</button>
+      </form>
+
+      <!-- register -->
+      <form id="registerForm" class="stack" style="display:none">
+        <div>
+          <label for="regFirst">First name *</label>
+          <input id="regFirst" required>
+        </div>
+        <div>
+          <label for="regMiddle">Middle name (optional)</label>
+          <input id="regMiddle">
+        </div>
+        <div>
+          <label for="regLast">Last name *</label>
+          <input id="regLast" required>
+        </div>
+        <div>
+          <label for="regContact">Contact number *</label>
+          <input id="regContact" type="tel" required>
+        </div>
+        <div>
+          <label for="regEmail">Email address</label>
+          <input id="regEmail" type="email" required>
+        </div>
+        <div>
+          <label for="regPass">Password (at least 8 characters)</label>
+          <div class="pw-wrap"><input id="regPass" type="password" minlength="8" required><button type="button" class="pw-toggle" aria-label="Show or hide password">&#128065;</button></div>
+        </div>
+        <button class="btn" type="submit">Create guest account</button>
+      </form>
+
+      <!-- register admin -->
+      <form id="adminRegisterForm" class="stack" style="display:none">
+        <div>
+          <label for="adminFullName">Full name</label>
+          <input id="adminFullName" required>
+        </div>
+        <div>
+          <label for="adminUsername">Staff username</label>
+          <input id="adminUsername" required autocomplete="username">
+        </div>
+        <div>
+          <label for="adminEmail">Email address</label>
+          <input id="adminEmail" type="email" required autocomplete="email">
+        </div>
+        <div>
+          <label for="adminPhone">Contact number</label>
+          <input id="adminPhone" required autocomplete="tel">
+        </div>
+        <div>
+          <label for="adminPass">Password (at least 8 characters)</label>
+          <input id="adminPass" type="password" minlength="8" required autocomplete="new-password">
+        </div>
+        <div>
+          <label for="adminCode">Staff authorization code</label>
+          <input id="adminCode" type="password" required placeholder="Enter authorized staff code">
+        </div>
+        <button class="btn" type="submit">Register staff account</button>
+      </form>
+
+      <div class="login-links">
+        <a href="#" id="linkToRegister">Create a guest account</a>
+        <a href="#" id="linkToAdminRegister">Register staff account</a>
+        <a href="#" id="linkToLogin" style="display:none">Back to sign in</a>
+      </div>
+      <p class="login-foot">Guest reservations and administrator management are separated by account role.</p>
+    </div>
+  </div>
+</section>
+
+<!-- home page -->
+<section class="view" id="site">
+  <!-- top bar: logo, menu links, Sign out -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home">
+        <div class="brand-box"><img src="images/logo.png" alt="Bella Vista logo" onerror="this.parentNode.textContent='BV'"></div>
+        <div><div class="brand-name">BELLA VISTA</div><div class="brand-sub">HOTEL &amp; EVENTS PLACE</div></div>
+      </a>
+      <nav class="nav">
+        <a href="#home" data-page="home" data-scroll="rooms">Stay with us</a>
+        <a href="#home" data-page="home" data-scroll="about">About Bella Vista</a>
+        <a href="#home" data-page="home" data-scroll="gallery">Gallery</a>
+        <a href="#home" data-page="home" data-scroll="policies">Policies</a>
+        <a href="#mine" data-page="mine" id="navMine">My stays</a>
+        <a href="#" id="navLogout">Log out</a>
+        <a href="#book" class="pill" data-page="book">Reserve a room &nearr;</a>
+        <a href="#" class="pill" id="vipNav">Be a VIP</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page" id="page-home">
+    <!-- HOME HERO: green top with B-E-L-L-A letters, text, and rating -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-letters" aria-hidden="true">
+          <span>B</span><span>E</span><span>L</span><span>L</span><span>A</span>
+          <span class="gap"></span>
+          <span>V</span><span>I</span><span>S</span><span>T</span><span>A</span>
+        </div>
+        <div class="hero-side">
+          <h3>Set at the foothills of the mountains</h3>
+          <p>Bella Vista Hotel &amp; Events Place is a premier eco-chic boutique hotel and events destination nestled at the scenic foothills of the mountains, built for families, tourists and corporate clients.</p>
+          <p>Established in 2021 from a family-owned resthouse, we pair warm Filipino hospitality with peaceful views and attentive service.</p>
+          <p>Scroll for rooms and event spaces, our story and our policies.</p>
+        </div>
+        <div></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="searchbar">
+        <div>
+          <label for="sCin">Check-in</label>
+          <input id="sCin" type="date">
+        </div>
+        <div>
+          <label for="sCout">Check-out</label>
+          <input id="sCout" type="date">
+        </div>
+        <div>
+          <label for="sRoom">Room / facility</label>
+          <select id="sRoom"><option value="">Any room or hall</option></select>
+        </div>
+        <button class="btn" id="searchBtn" type="button">Search availability &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ROOMS: room cards with View room buttons -->
+    <section class="section" id="rooms">
+      <div class="wrap">
+        <div class="kicker">Make yourself at home</div>
+        <h2>Your room, your kind of escape.</h2>
+        <p class="admin-note">Check-in 2:00 PM &middot; Check-out 12:00 NN &middot; Open Monday to Sunday</p>
+        <div class="rooms" id="roomCards"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT: company history -->
+    <section class="section" id="about" style="padding-top:10px">
+      <div class="wrap split">
+        <div>
+          <div class="about-photo" style="background:url('images/B1.jpg') center / cover no-repeat, #8C9A8C"></div>
+        </div>
+        <div>
+          <div class="kicker">About Bella Vista</div>
+          <h2>A quieter kind of hospitality.</h2>
+          <p class="lead">Bella Vista Hotel &amp; Events Place is a premier eco-chic boutique hotel and events destination nestled at the scenic foothills of the mountains. It offers a tranquil, elegant and exclusive retreat for families, tourists and corporate clients looking for a peaceful sanctuary away from the city.</p>
+          <div class="history">
+            <div class="kicker" style="margin:0">Company history</div>
+            <p class="muted">Established in 2021, Bella Vista began as an exclusive family-owned resthouse. Due to growing demand for intimate celebrations and restful getaways, it was expanded and transformed into a boutique hotel and events venue celebrated for warm Filipino hospitality, picturesque views and top-tier service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: photos -->
+    <section class="section" id="gallery" style="padding-top:10px">
+      <div class="wrap">
+        <div class="kicker">A glimpse of your stay</div>
+        <h2>Picture yourself here.</h2>
+        <div class="gallery">
+          <figure><button class="tile gal-tile" type="button" data-gal="rooms" style="background:url('images/roomA.jpg') center / cover no-repeat, #8C7B5E"><span>View rooms</span></button><figcaption>Rooms</figcaption></figure>
+          <figure><button class="tile gal-tile" type="button" data-gal="event" style="background:url('images/E1.jpg') center / cover no-repeat, #8C7B5E"><span>View event hall</span></button><figcaption>Event Hall</figcaption></figure>
+          <figure><button class="tile gal-tile" type="button" data-gal="bella" style="background:url('images/B1.jpg') center / cover no-repeat, #6E8077"><span>View Bella Vista</span></button><figcaption>Bella Vista</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLICIES: green box with cancellation, damage, smoking, quiet hours -->
+    <section class="section" id="policies" style="padding-top:10px">
+      <div class="policies">
+        <div class="wrap policies-inner">
+          <div class="kicker">A little clarity before you arrive</div>
+          <h2>Good stays begin with the details.</h2>
+          <div class="policy-grid">
+            <div>
+              <h4>Arrival &amp; departure</h4>
+              <p>Check-in from 2:00 PM. Check-out by 12:00 NN.<br>Open Monday to Sunday.</p>
+            </div>
+            <div>
+              <h4>Capacity &amp; charges</h4>
+              <p>Standard (2&ndash;3 pax, +&#8369;1,000 for 3rd guest). Family (4&ndash;5 pax). Event Hall (up to 30 pax, +&#8369;500/extra guest up to 40 pax).</p>
+            </div>
+            <div>
+              <h4>Cancellation &amp; care</h4>
+              <p>Cancellations less than 3 days before check-in are non-refundable.<br>No smoking in rooms (&#8369;2,000 fine). Damage billed at cost. Quiet hours after 10:00 PM.</p>
+            </div>
+          </div>
+          <p class="note">A downpayment secures and confirms every reservation; the remaining balance is settled upon check-in.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">BELLA VISTA</div>
+        <div>Foothills of the Mountains &middot; Bella Vista Hotel &amp; Events Place</div>
+        <div>Contact &middot; Terms &amp; privacy</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- booking -->
+  <div class="page" id="page-book" style="display:none">
+    <section class="section" style="padding-top:36px">
+      <div class="wrap">
+        <div class="kicker">Reserve a room</div>
+        <h1>Make the stay yours.</h1>
+        <p class="lead">A few details, and your stay is one step closer. A downpayment secures and confirms your booking, with the balance due at check-in.</p>
+
+        <div id="bookErrors" class="alert error" style="display:none"></div>
+
+        <div id="bookConfirm" class="confirm">
+          <div class="kicker">Booking received</div>
+          <div class="ref" id="confRef"></div>
+          <p id="confText" class="muted"></p>
+          <img id="confPhoto" alt="Your room" style="width:100%;max-width:380px;height:200px;object-fit:cover;display:block;margin:14px auto" onerror="this.style.display='none'">
+          <div class="qr-box">
+            <div class="qr-placeholder"><strong>QR CODE</strong>Scan to pay the downpayment</div>
+            <div class="hint" id="confDp"></div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a class="btn" href="#mine">View my stays &rarr;</a>
+            <button class="btn" id="bookAgain" type="button">Make another booking</button>
+          </div>
+        </div>
+
+        <div class="book-grid" id="bookLayout">
+          <!-- BOOKING FORM: dates, guests, room, payment choice, terms checkbox -->
+          <form id="bookForm" novalidate>
+            <div class="card">
+              <h3><span>01</span> Your details</h3>
+              <div class="form-grid">
+                <div class="full"><label for="gname">Full name</label><input id="gname" required></div>
+                <div><label for="gemail">Email address</label><input id="gemail" type="email" required></div>
+                <div><label for="gcontact">Phone number</label><input id="gcontact" required></div>
+                <div class="full"><p class="hint" style="margin:0">Your booking confirmation will be sent to this email.</p></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3><span>02</span> Your stay, your way</h3>
+              <div class="form-grid">
+                <div class="full">
+                  <label for="roomSel">Room / facility</label>
+                  <select id="roomSel" required><option value="">Choose a room or facility</option></select>
+                </div>
+                <div><label for="cin">Check-in date (2:00 PM)</label><input id="cin" type="date" required></div>
+                <div><label for="cout">Check-out date (12:00 NN)</label><input id="cout" type="date"><div class="hint">Event hall bookings are for one day.</div></div>
+                <div class="full"><label for="pax">Number of guests</label><input id="pax" type="number" min="1" value="1" required></div>
+              </div>
+              <div id="availMsg" class="avail"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:8px">How will you pay now?</h3>
+              <label class="agree"><input type="radio" name="payOpt" value="downpayment" checked>
+                <span><strong>Downpayment (30%)</strong>. Pay 30% now to secure the room. The balance is paid at check-in.</span></label>
+              <label class="agree" style="margin-top:10px"><input type="radio" name="payOpt" value="full">
+                <span><strong>Full payment</strong>. Pay the whole total now. Nothing is left to pay at check-in.</span></label>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:8px">Payment method</h3>
+              <label class="agree"><input type="radio" name="payMethod" value="cash" checked>
+                <span><strong>Cash</strong>. Pay at the front desk. Your booking stays Pending until the admin approves it.</span></label>
+              <label class="agree" style="margin-top:10px"><input type="radio" name="payMethod" value="gcash">
+                <span><strong>GCash</strong>. Scan the QR code, pay, then enter the reference number and upload a screenshot.</span></label>
+              <div id="gcashBox" style="display:none;margin-top:14px">
+                <img src="images/gcash-qr.png" alt="GCash QR code" style="width:180px;height:180px;object-fit:contain;display:block;margin:0 auto" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <div class="hint" style="display:none;text-align:center">QR code not added yet.</div>
+                <div style="margin-top:10px"><label for="gcashRef">GCash reference number *</label><input id="gcashRef" placeholder="e.g. 1234567890123"></div>
+                <div style="margin-top:10px"><label for="gcashProof">Payment screenshot * (PNG or JPG, under 5 MB)</label><input id="gcashProof" type="file" accept="image/png,image/jpeg"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <label class="agree"><input type="checkbox" id="agree">
+                <span>I agree to the <a href="#" class="open-terms">Terms &amp; Conditions</a> (downpayment &amp; balance at check-in, 3-day cancellation rule, &#8369;2,000 no-smoking fine, damage policy, and 10:00 PM quiet hours) and capacity limit.</span></label>
+              <div style="margin-top:14px"><button class="btn block" id="confirmBtn" type="submit">Confirm reservation &rarr;</button></div>
+            </div>
+          </form>
+
+          <aside>
+            <div class="summary" id="summary" style="display:none">
+              <div class="photo" id="sumPhoto">Room photo</div>
+              <div class="kicker" style="margin-bottom:4px">Your Bella Vista stay</div>
+              <h3 id="sumRoom"></h3>
+              <div class="row muted-row"><span id="sumDates"></span></div>
+              <div class="row muted-row"><span id="sumNights"></span></div>
+              <div class="divider" style="margin:10px 0"></div>
+              <div class="row muted-row"><span>Room rate</span><span id="sumBase"></span></div>
+              <div class="row muted-row"><span>Extra guest fee</span><span id="sumExtra"></span></div>
+              <div class="row total"><span>Total</span><span class="total-big" id="sumTotal"></span></div>
+              <div class="row muted-row"><span>Downpayment (30%)</span><span id="sumDp"></span></div>
+              <div class="row muted-row"><span>Balance at check-in</span><span id="sumBal"></span></div>
+              <p class="hint" style="margin-top:10px">Pay the downpayment via QR code to confirm. The remaining balance is settled at check-in.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- my stays -->
+  <div class="page" id="page-mine" style="display:none">
+    <section class="section" style="padding-top:36px">
+      <div class="wrap">
+        <div class="mine-head">
+          <div>
+            <div class="kicker">Your account</div>
+            <h1>My stays</h1>
+            <p class="lead">Your reservations and their status. Cancellations less than 3 days before check-in are non-refundable.</p>
+            <p class="hint">Need help? Call the front desk at <strong>XXX-XXX-XXXX</strong>.</p>
+          </div>
+          <a class="btn" href="#book">Reserve a room &rarr;</a>
+        </div>
+        <div id="mineAlert" class="alert info" style="display:none"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Total</th><th>Downpayment</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="mineBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><div class="wrap footer-inner"><div class="footer-brand">BELLA VISTA</div><div>Foothills of the Mountains &middot; Bella Vista Hotel &amp; Events Place</div></div></footer>
+  </div>
+</section>
+
+<!-- admin -->
+<section class="view" id="admin">
+  <div class="admin">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-box"><img src="images/logo.png" alt="Bella Vista logo" onerror="this.parentNode.textContent='BV'"></div>
+        <div><div class="brand-name">BELLA VISTA</div><div class="brand-sub">PROPERTY MANAGEMENT</div></div>
+      </div>
+      <!-- ADMIN SIDEBAR: tab buttons -->
+      <nav class="side-nav" id="sideNav">
+        <button class="on" data-tab="overview" type="button"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Overview</button>
+        <button data-tab="reservations" type="button"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Reservations</button>
+        <button data-tab="availability" type="button"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg> Room availability</button>
+        <button data-tab="reports" type="button"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg> Reports</button>
+        <button data-tab="downpayments" type="button"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.7-1.2-1.1-2.5-1.1-1.6 0-2.6.7-2.6 1.7s1 1.4 2.6 1.7 2.6.7 2.6 1.7-1 1.7-2.6 1.7c-1.3 0-2.2-.4-2.6-1.2M12 6.5v1.6M12 15.9v1.6"/></svg> Payments</button>
+        <button data-tab="vips" type="button"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> VIP members</button>
+        <button data-tab="cancels" type="button">Cancellations</button>
+        <button data-tab="ratings" type="button">Ratings</button>
+        <button data-tab="admins" type="button">Admins</button>
+        <button data-tab="roomsadmin" type="button">Rooms</button>
+      </nav>
+      <div class="side-foot">
+        <div class="side-user" id="sideUser">
+          <div class="avatar" id="adminAvatar">BV</div>
+          <div id="adminWho">Signed in</div>
+        </div>
+        <div class="side-menu" id="sideMenu" style="display:none">
+          <div class="side-menu-email" id="sideMenuEmail"></div>
+          <button id="profileBtn" type="button">Profile settings</button>
+          <button id="adminLogout" type="button">Log out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-tabs" id="adminTabs">
+        <button class="on" data-tab="overview" type="button">Overview</button>
+        <button data-tab="reservations" type="button">Reservations</button>
+        <button data-tab="availability" type="button">Availability</button>
+        <button data-tab="reports" type="button">Reports</button>
+        <button data-tab="downpayments" type="button">Payments</button>
+        <button data-tab="vips" type="button">VIP</button>
+        <button data-tab="cancels" type="button">Cancels</button>
+        <button data-tab="ratings" type="button">Ratings</button>
+        <button data-tab="admins" type="button">Admins</button>
+        <button data-tab="roomsadmin" type="button">Rooms</button>
+      </div>
+
+      <div class="panel on" id="panel-overview">
+        <div class="admin-head">
+          <div>
+            <div class="kicker">Property overview</div>
+            <h2>A good day to welcome guests.</h2>
+            <p class="admin-note" id="todayText"></p>
+          </div>
+        </div>
+        <div class="stats" id="statCards"></div>
+        <div class="panel-head"><h3>Reservations</h3></div>
+        <div class="table-wrap" id="overviewTable"></div>
+      </div>
+
+      <!-- ADMIN TAB: Reservations (approve / cancel) -->
+      <div class="panel" id="panel-reservations">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">Incoming reservations</div>
+            <h3>Approve or cancel bookings</h3>
+          </div>
+        </div>
+        <p class="admin-note" style="margin-bottom:12px">Cancelling less than 3 days before check-in is non-refundable.</p>
+        <div class="table-wrap" id="resTable"></div>
+      </div>
+
+      <!-- ADMIN TAB: Room availability (today + upcoming bookings) -->
+      <div class="panel" id="panel-availability">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">Room status today</div>
+            <h3>Room availability</h3>
+          </div>
+        </div>
+        <div class="table-wrap" id="availTable"></div>
+      </div>
+
+      <!-- ADMIN TAB: Reports (totals and summary cards) -->
+      <div class="panel" id="panel-reports">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">Summary</div>
+            <h3>Booking and revenue reports</h3>
+          </div>
+        </div>
+        <p class="admin-note" style="margin-bottom:12px">Revenue counts approved bookings only.</p>
+        <div class="stats" id="reportCards"></div>
+        <div class="report-download" style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="repType" style="width:auto"><option value="bookings">Bookings</option><option value="payments">Payments</option><option value="cancellations">Cancellations</option><option value="ratings">Ratings</option></select>
+          <button class="btn small" id="repExcel" type="button">Download Excel (CSV)</button>
+          <button class="btn small outline" id="repPdf" type="button">Download PDF</button>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB: Payments. Sorted automatically by the payment option the guest chose. -->
+      <!-- ADMIN TAB: Room management (status and price) -->
+      <div class="panel" id="panel-roomsadmin">
+        <div class="panel-head"><div><div class="kicker">Rooms</div><h3>Room management</h3></div></div>
+        <p class="admin-note" style="margin-bottom:12px">Set a room's status and price. Maintenance rooms are hidden from guests. Occupied rooms cannot be booked.</p>
+        <div class="table-wrap" id="roomsTable"></div>
+      </div>
+
+      <!-- ADMIN TAB: Admin accounts (deactivate when a staff member resigns) -->
+      <div class="panel" id="panel-admins">
+        <div class="panel-head"><div><div class="kicker">System management</div><h3>Admin accounts</h3></div></div>
+        <p class="admin-note" style="margin-bottom:12px">Deactivate an account when a staff member resigns. A deactivated account cannot sign in until it is reactivated.</p>
+        <div class="table-wrap" id="adminTable"></div>
+      </div>
+
+      <!-- ADMIN TAB: Cancellations -->
+      <div class="panel" id="panel-cancels">
+        <div class="panel-head"><div><div class="kicker">Cancelled stays</div><h3>Cancellations</h3></div></div>
+        <p class="admin-note" style="margin-bottom:12px">Every cancelled booking, and whether it was refundable under the three-day rule.</p>
+        <div class="table-wrap" id="cancelTable"></div>
+      </div>
+
+      <!-- ADMIN TAB: Ratings (names hidden, ranked by percentage) -->
+      <div class="panel" id="panel-ratings">
+        <div class="panel-head"><div><div class="kicker">Guest feedback</div><h3>Ratings</h3></div></div>
+        <p class="admin-note" style="margin-bottom:12px">Guest names are hidden. Ratings are ranked from highest to lowest percentage.</p>
+        <div class="table-wrap" id="ratingTable"></div>
+      </div>
+
+      <!-- ADMIN TAB: VIP members -->
+      <div class="panel" id="panel-vips">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">Membership</div>
+            <h3>VIP members</h3>
+          </div>
+        </div>
+        <p class="admin-note" style="margin-bottom:12px">Guests who have joined as VIP members.</p>
+        <div class="table-wrap" id="vipTable"></div>
+      </div>
+
+      <div class="panel" id="panel-downpayments">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">Money received</div>
+            <h3>Payments</h3>
+          </div>
+        </div>
+        <p class="admin-note" style="margin-bottom:12px">Guests are sorted automatically by the payment option they chose. Only approved bookings appear here.</p>
+        <div class="pay-tabs">
+          <button class="on" data-paylist="full" type="button">Fully paid</button>
+          <button data-paylist="down" type="button">Downpayment</button>
+          <button data-paylist="gcash" type="button">GCash payments</button>
+        </div>
+        <div class="stats" id="payCards"></div>
+        <div class="table-wrap" id="payTable"></div>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- PROFILE POPUP: admin name only -->
+<div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="kicker">Admin profile</div>
+      <h3 id="profileTitle">Your name</h3>
+    </div>
+    <div class="modal-body">
+      <form id="settingsForm" class="settings-form">
+        <div>
+          <label for="setName">Display name</label>
+          <input id="setName" type="text" maxlength="40" placeholder="Your name">
+        </div>
+        <div>
+          <label for="setEmail">Email</label>
+          <input id="setEmail" type="email" maxlength="120" placeholder="Your email">
+        </div>
+        <div>
+          <label for="setPhone">Phone</label>
+          <input id="setPhone" type="text" maxlength="40" placeholder="Your phone number">
+        </div>
+        <div class="hint">Your name is saved for your own admin account on this device.</div>
+        <div id="setSaved" class="avail ok"></div>
+        <div class="modal-actions">
+          <button class="btn outline small" id="profileCancel" type="button">Cancel</button>
+          <button class="btn small" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- VIP POPUP: benefits, join or member -->
+<div class="modal-backdrop" id="vipModal" role="dialog" aria-modal="true" aria-labelledby="vipTitle" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="kicker" id="vipKicker">Bella Vista VIP</div>
+      <h3 id="vipTitle">Become a VIP member</h3>
+    </div>
+    <div class="modal-body">
+      <p id="vipIntro">Enjoy these member benefits on every stay:</p>
+      <ul class="room-list">
+        <li>Welcome amenities prepared for you on arrival</li>
+        <li>Complimentary breakfast during your stay</li>
+        <li>Priority guest support from our front desk</li>
+        <li>Member updates on hotel events and offers</li>
+      </ul>
+      <div class="room-section">Membership details</div>
+      <ul class="room-list">
+        <li>One-time membership fee of &#8369;1,000</li>
+        <li>The fee is separate from room reservations</li>
+        <li>Your VIP status shows on the site as soon as you join</li>
+      </ul>
+      <div id="vipForm" class="settings-form" style="margin-top:12px">
+        <div><label for="vipName">Full name</label><input id="vipName" type="text" maxlength="120"></div>
+        <div><label for="vipContact">Contact number</label><input id="vipContact" type="text" maxlength="40" placeholder="e.g. 09171234567"></div>
+        <div style="text-align:center;border:1px solid var(--line);padding:12px;background:#fff">
+          <img src="images/gcash-qr.png" alt="GCash QR code" style="width:180px;height:180px;object-fit:contain;display:block;margin:0 auto" onerror="this.parentNode.style.display='none'">
+          <div class="hint" style="margin-top:8px"><strong>Pay &#8369;1,000 via GCash</strong>, then enter the reference number below.</div>
+        </div>
+        <div><label for="vipPayRef">Payment reference number</label><input id="vipPayRef" type="text" maxlength="60" placeholder="Reference from your ₱1,000 payment"></div>
+        <p class="hint">Your ₱1,000 membership payment is separate from room reservations.</p>
+      </div>
+      <p class="hint" id="vipMsg"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn outline small" id="vipClose" type="button">Not now</button>
+      <button class="btn outline small" id="vipCancel" type="button" style="display:none">Cancel my membership</button>
+      <button class="btn small" id="vipJoin" type="button">Join as a VIP</button>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY POPUP -->
+<div class="modal-backdrop" id="galModal" role="dialog" aria-modal="true" aria-labelledby="galTitle" style="display:none">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div class="kicker">Gallery</div>
+      <h3 id="galTitle"></h3>
+    </div>
+    <div class="modal-body">
+      <p id="galIntro" class="hint" style="margin-bottom:12px"></p>
+      <div class="room-gallery" id="galBody"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn outline small" id="galClose" type="button">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- RATING DETAIL POPUP (admin) -->
+<div class="modal-backdrop" id="apModal" role="dialog" aria-modal="true" style="display:none">
+  <div class="modal wide">
+    <div class="modal-head"><div class="kicker">Booking</div><h3 id="apTitle"></h3></div>
+    <div class="modal-body" id="apBody"></div>
+    <div class="modal-foot">
+      <button class="btn outline small" id="apCancel" type="button">Back</button>
+      <button class="btn small" id="apConfirm" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="rdModal" style="display:none">
+  <div class="modal wide">
+    <div class="modal-head"><div class="kicker" id="rdKicker">Rating</div><h3 id="rdTitle"></h3></div>
+    <div class="modal-body" id="rdBody"></div>
+    <div class="modal-foot"><button class="btn outline small" id="rdClose" type="button">Back</button></div>
+  </div>
+</div>
+
+<!-- RATE YOUR STAY POPUP (guest) -->
+<div class="modal-backdrop" id="rateModal" style="display:none">
+  <div class="modal wide">
+    <div class="modal-head"><div class="kicker">Rate your stay</div><h3>How was your stay?</h3></div>
+    <div class="modal-body" id="rateBody"></div>
+    <div class="modal-foot">
+      <span class="hint" id="ratePct">0 of 12 rated</span>
+      <div class="modal-actions">
+        <button class="btn outline small" id="rateCancel" type="button">Back</button>
+        <button class="btn small" id="rateSubmit" type="button" disabled>Submit rating</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- terms popup -->
+<div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="kicker">Bella Vista</div>
+      <h3 id="termsTitle">Terms &amp; Conditions</h3>
+    </div>
+    <div class="modal-body" id="termsBody">
+      <ol class="terms-list">
+        <li><strong>Downpayment.</strong> A downpayment secures and confirms your reservation. The remaining balance is paid at check-in.</li>
+        <li><strong>Cancellation.</strong> Cancellations made less than 3 days before check-in are non-refundable.</li>
+        <li><strong>Damage.</strong> You will be billed for any damage or loss to hotel property, furniture or fixtures during your stay.</li>
+        <li><strong>No smoking.</strong> Smoking is not allowed inside any guest room. A fine of &#8369;2,000 applies.</li>
+        <li><strong>Quiet hours.</strong> Keep noise and loud activity to a minimum after 10:00 PM around the rooms.</li>
+        <li><strong>Capacity.</strong> Stay within the room's capacity. Extra guest fees apply: &#8369;1,000 for a 3rd guest in a Standard room, and &#8369;500 per extra guest in the Event Hall above 30 pax, up to 40.</li>
+      </ol>
+    </div>
+    <div class="modal-foot">
+      <div class="hint" id="termsHint">Scroll to the bottom to continue.</div>
+      <div class="modal-actions">
+        <button class="btn outline small" id="termsClose" type="button">Close</button>
+        <button class="btn small" id="termsAgree" type="button" disabled>I have read and agree</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- room details popup -->
+<div class="modal-backdrop" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle" style="display:none">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div class="kicker" id="rmKind"></div>
+      <h3 id="rmTitle"></h3>
+    </div>
+    <div class="modal-body" id="rmBody"></div>
+    <div class="modal-foot">
+      <button class="btn outline small" id="rmClose" type="button">Close</button>
+      <button class="btn small" id="rmBook" type="button">Book this room &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== PORTAL: which system this page is ===== */
+const PORTAL = document.body.dataset.portal || 'guest';
+/* ===== SCRIPT: all the page logic (sign-in, booking, admin, popups) ===== */
+const $ = id => document.getElementById(id);
+const peso = n => '₱' + Math.round(Number(n) || 0).toLocaleString('en-PH');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const todayStr = () => new Date().toISOString().slice(0, 10);
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const nightsBetween = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+const TYPE_NAMES = { std: 'Standard', fam: 'Family', hall: 'Event Hall' };
+const STATUS_CLASS = { Pending: 'b-pending', Approved: 'b-approved', Cancelled: 'b-cancelled' };
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, data };
+}
+const postJson = (path, body) => api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+let user = null;
+let rooms = [];
+let authScreenMode = 'login';
+
+function showScreen(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === name));
+  window.scrollTo(0, 0);
+}
+function showPage(name) {
+  if (name === 'book') resetBookingView();
+  ['home', 'book', 'mine'].forEach(p => {
+    const el = $('page-' + p);
+    el.style.display = p === name ? 'block' : 'none';
+  });
+  if (name === 'book' && pendingRoomId) {
+    $('roomSel').value = String(pendingRoomId);
+    pendingRoomId = null;
+    if (typeof updateSummary === 'function') updateSummary();
+  }
+  document.querySelectorAll('[data-page]').forEach(a => a.classList.toggle('active', a.dataset.page === name && !a.classList.contains('pill')));
+  window.scrollTo(0, 0);
+}
+
+/* GALLERY: three clickable tiles on the home page */
+const GALLERY = {
+  rooms: { title: 'Rooms', intro: 'Standard and family rooms at Bella Vista.', photos: () => Object.values(ROOM_PHOTOS).flat() },
+  event: { title: 'Event Hall', intro: 'Weddings, debuts, and celebrations for up to 40 guests.', photos: () => ['images/E1.jpg', 'images/E2.jpg', 'images/E3.jpg', 'images/E4.jpg', 'images/E5.jpg'] },
+  bella: { title: 'Bella Vista', intro: 'The hotel and its surroundings.', photos: () => ['images/B1.jpg', 'images/B2.jpg', 'images/B3.jpg', 'images/B4.jpg', 'images/B5.jpg', 'images/B6.jpg', 'images/hero.jpg', 'images/Login_4.jpg'] },
+};
+document.querySelectorAll('.gal-tile').forEach(tile => tile.addEventListener('click', () => {
+  const g = GALLERY[tile.dataset.gal];
+  if (!g) return;
+  $('galTitle').textContent = g.title;
+  $('galIntro').textContent = g.intro;
+  $('galBody').innerHTML = g.photos().map(src => `<img src="${esc(src)}" alt="${esc(g.title)} photo" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'">`).join('');
+  $('galModal').style.display = 'flex';
+}));
+$('galClose').addEventListener('click', () => { $('galModal').style.display = 'none'; });
+$('galModal').addEventListener('click', e => { if (e.target === $('galModal')) $('galModal').style.display = 'none'; });
+
+/* VIP: button label, popup, and joining */
+function updateVipButton() {
+  const isMember = !!(user && user.is_vip);
+  $('vipNav').textContent = isMember ? 'VIP Member' : 'Be a VIP';
+}
+function openVip() {
+  const isMember = !!(user && user.is_vip);
+  $('vipKicker').textContent = isMember ? 'VIP member' : 'Bella Vista VIP';
+  $('vipTitle').textContent = isMember ? 'Welcome, VIP member' : 'Become a VIP member';
+  $('vipIntro').textContent = isMember ? 'Your member benefits:' : 'Enjoy these member benefits on every stay:';
+  $('vipJoin').style.display = isMember ? 'none' : '';
+  $('vipCancel').style.display = isMember ? '' : 'none';
+  $('vipForm').style.display = isMember ? 'none' : '';
+  if (!isMember) $('vipName').value = $('vipName').value || (user && user.name) || '';
+  $('vipMsg').textContent = '';
+  $('vipModal').style.display = 'flex';
+}
+function closeVip() { $('vipModal').style.display = 'none'; }
+$('vipNav').addEventListener('click', e => {
+  e.preventDefault();
+  if (!user) { location.hash = '#login'; return; }
+  if (user.role !== 'guest') return;
+  openVip();
+});
+$('vipClose').addEventListener('click', closeVip);
+$('vipCancel').addEventListener('click', async () => {
+  if (!confirm('Cancel your VIP membership?')) return;
+  const { ok, data } = await postJson('api/vip_cancel.php', {});
+  if (!ok) { $('vipMsg').textContent = data.error || 'Could not cancel right now.'; return; }
+  user.is_vip = false;
+  updateVipButton();
+  $('vipMsg').textContent = 'Your VIP membership has been cancelled.';
+  $('vipCancel').style.display = 'none';
+  $('vipJoin').style.display = '';
+  $('vipTitle').textContent = 'Become a VIP member';
+  $('vipKicker').textContent = 'Bella Vista VIP';
+  $('vipIntro').textContent = 'Enjoy these member benefits on every stay:';
+});
+$('vipModal').addEventListener('click', e => { if (e.target === $('vipModal')) closeVip(); });
+$('vipJoin').addEventListener('click', async () => {
+  const name = $('vipName').value.trim(), contact = $('vipContact').value.trim(), ref = $('vipPayRef').value.trim();
+  if (!name || !contact || !ref) { $('vipMsg').textContent = 'Please fill in your name, contact number, and payment reference.'; return; }
+  const { ok, data } = await postJson('api/vip.php', { name, contact, payment_ref: ref });
+  if (!ok) { $('vipMsg').textContent = (data.errors && data.errors[0]) || data.error || 'Could not join right now.'; return; }
+  user.is_vip = true;
+  updateVipButton();
+  $('vipMsg').textContent = 'You are now a VIP member. Thank you!';
+  $('vipJoin').style.display = 'none';
+  $('vipTitle').textContent = 'Welcome, VIP member';
+});
+
+async function route() {
+  if (PORTAL === 'admin') {
+    if (!user || user.role !== 'admin') { showScreen('login'); return; }
+    showScreen('admin'); loadAdmin(); return;
+  }
+  if (!user) { showScreen('login'); return; }
+  if (user.role === 'admin') {
+    showLoginError('Staff accounts sign in at the admin portal.');
+    showScreen('login'); return;
+  }
+  showScreen('site');
+  const hash = (location.hash || '#home').slice(1);
+  if (hash === 'book') { showPage('book'); }
+  else if (hash === 'mine') { showPage('mine'); loadMine(); }
+  else { showPage('home'); }
+}
+
+async function boot() {
+  const { data } = await api('api/session.php');
+  user = data.user || null;
+  if (user && user.role === 'guest') {
+    $('navMine').textContent = 'My stays';
+    $('gname').value = $('gname').value || (user.name || '');
+    $('gemail').value = $('gemail').value || (user.email || '');
+    $('gcontact').value = $('gcontact').value || (user.contact || '');
+  }
+  updateVipButton();
+  await loadRooms();
+  route();
+}
+
+function setAuthMode(mode) {
+  authScreenMode = mode;
+  $('loginError').style.display = 'none';
+  $('loginInfo').style.display = 'none';
+  $('loginForm').style.display = mode === 'login' ? 'grid' : 'none';
+  $('registerForm').style.display = mode === 'register' ? 'grid' : 'none';
+  $('adminRegisterForm').style.display = mode === 'adminRegister' ? 'grid' : 'none';
+
+  if (mode === 'login') {
+    $('loginTitle').textContent = 'Welcome back.';
+    $('loginSub').textContent = 'Sign in with your account credentials to continue.';
+    $('linkToRegister').style.display = 'inline';
+    $('linkToAdminRegister').style.display = 'inline';
+    $('linkToLogin').style.display = 'none';
+  } else if (mode === 'register') {
+    $('loginTitle').textContent = 'Create guest account.';
+    $('loginSub').textContent = 'Register to browse availability, book stays, and manage reservations.';
+    $('linkToRegister').style.display = 'none';
+    $('linkToAdminRegister').style.display = 'inline';
+    $('linkToLogin').style.display = 'inline';
+  } else {
+    $('loginTitle').textContent = 'Register staff account.';
+    $('loginSub').textContent = 'Create an administrator account using the authorized staff code.';
+    $('linkToRegister').style.display = 'inline';
+    $('linkToAdminRegister').style.display = 'none';
+    $('linkToLogin').style.display = 'inline';
+  }
+}
+
+$('linkToRegister').addEventListener('click', e => { e.preventDefault(); setAuthMode('register'); });
+$('linkToAdminRegister').addEventListener('click', e => { e.preventDefault(); setAuthMode('adminRegister'); });
+$('linkToLogin').addEventListener('click', e => { e.preventDefault(); setAuthMode('login'); });
+
+function showLoginError(messages) {
+  const box = $('loginError');
+  box.innerHTML = (Array.isArray(messages) ? messages : [messages]).map(m => `<div>${esc(m)}</div>`).join('');
+  box.style.display = 'block';
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginError').style.display = 'none';
+  const rawId = $('loginId').value.trim();
+  const isStaffLogin = PORTAL === 'admin';
+  const body = isStaffLogin
+    ? { type: 'staff', username: rawId, password: $('loginPass').value }
+    : { type: 'guest', email: rawId, password: $('loginPass').value };
+  const { ok, data } = await postJson('api/login.php', body);
+  if (!ok) { showLoginError(data.error || 'Could not sign in.'); return; }
+  await boot();
+  if (user && user.role === 'guest') location.hash = '#home';
+});
+
+$('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginError').style.display = 'none';
+  const { ok, data } = await postJson('api/register.php', {
+    first_name: $('regFirst').value.trim(),
+    middle_name: $('regMiddle').value.trim(),
+    last_name: $('regLast').value.trim(),
+    contact: $('regContact').value.trim(),
+    email: $('regEmail').value.trim(),
+    password: $('regPass').value,
+  });
+  if (!ok) { showLoginError(data.errors || 'Could not create the account.'); return; }
+  location.hash = '#home';
+  await boot();
+});
+
+$('adminRegisterForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginError').style.display = 'none';
+  const { ok, data } = await postJson('api/register_admin.php', {
+    full_name: $('adminFullName').value.trim(),
+    username: $('adminUsername').value.trim(),
+    email: $('adminEmail').value.trim(),
+    phone: $('adminPhone').value.trim(),
+    password: $('adminPass').value,
+    access_code: $('adminCode').value,
+  });
+  if (!ok) { showLoginError(data.errors || data.error || 'Could not register staff account.'); return; }
+  await boot();
+});
+
+$('navLogout').addEventListener('click', async e => { e.preventDefault(); await logout(); });
+$('sideUser').addEventListener('click', () => { const m = $('sideMenu'); m.style.display = m.style.display === 'none' ? 'block' : 'none'; });
+async function logout() {
+  await api('api/logout.php');
+  user = null;
+  location.hash = '';
+  setAuthMode('login');
+  route();
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-page], a[data-back]');
+  if (!a) return;
+  if (a.dataset.back) { e.preventDefault(); location.hash = '#home'; route(); return; }
+  if (a.dataset.scroll) {
+    e.preventDefault();
+    if (location.hash !== '#home') location.hash = '#home';
+    setTimeout(() => document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: 'smooth' }), 60);
+  }
+});
+window.addEventListener('hashchange', () => { if (user && user.role === 'guest') route(); });
+
+async function loadRooms() {
+  const { data } = await api('api/rooms.php');
+  rooms = data.rooms || [];
+  renderRoomCards();
+  const opts = rooms.map(r => `<option value="${r.id}">${esc(r.code)} (${TYPE_NAMES[r.type]})</option>`).join('');
+  $('sRoom').innerHTML = '<option value="">Any room or hall</option>' + opts;
+  $('roomSel').innerHTML = '<option value="">Choose a room or facility</option>' + rooms.map(r =>
+    `<option value="${r.id}">${esc(r.code)}: ${TYPE_NAMES[r.type]}, ${peso(r.rate)}${r.type === 'hall' ? ' per day' : ' per night'}, up to ${r.max_capacity} guests</option>`).join('');
+}
+
+function renderRoomCards() {
+  const meta = {
+    std: 'Good for 2 to 3 guests. +₱1,000/night for a 3rd guest.',
+    fam: 'Good for 4 to 5 guests. Covers up to 5 guests.',
+    hall: 'Up to 30 guests (+₱500/extra guest up to 40 max).',
+  };
+  $('roomCards').innerHTML = rooms.map(r => `
+    <div class="room">
+      <div class="room-photo" style="padding:0">${ROOM_PHOTOS[r.code] && ROOM_PHOTOS[r.code][0] ? `<img src="${esc(ROOM_PHOTOS[r.code][0])}" alt="${esc(r.code)}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">` : `${esc(r.code)} photo`}</div>
+      <div class="room-body">
+        <h3>${esc(r.code)}</h3>
+        <div class="room-meta">${esc(meta[r.type])}</div>
+        <div class="room-foot">
+          <div class="price">${peso(r.rate)} <small>${r.type === 'hall' ? '/ day' : '/ night'}</small></div>
+          <a class="btn small" href="#book" data-room="${r.id}">View room &nearr;</a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ROOM DETAILS: edit these to match the real rooms.
+   ROOM_INFO: description and amenities for each room type. Replace the amenities with the real ones.
+   ROOM_PHOTOS: add image paths per room code, e.g. 'images/room-a-1.jpg'. Use the exact room codes from the database. */
+const ROOM_INFO = {
+  std: {
+    desc: 'A comfortable standard room for two to three guests. A good choice for couples, friends, or a short getaway.',
+    amenities: ['Private bathroom', 'Air conditioning', 'Free Wi-Fi', 'Eco-chic furnishings'],
+  },
+  fam: {
+    desc: 'A spacious family room for four to five guests, with room for the whole group to rest together.',
+    amenities: ['Private bathroom', 'Air conditioning', 'Free Wi-Fi', 'Extra space for families'],
+  },
+  hall: {
+    desc: 'An event hall for celebrations and gatherings of up to 30 guests, expandable to 40.',
+    amenities: ['Seating for up to 30 guests', 'Event setup space', 'Free Wi-Fi'],
+  },
+};
+/* ROOM_DETAILS: what makes each room different (beds, Wi-Fi, amenities).
+   Keys must match the room codes in the database exactly (e.g. 'Room A' or 'A').
+   Everything here is a placeholder. Replace it with the real details of each room. */
+const ROOM_DETAILS = {
+  'Room A': { bathroom: 'Shower only', beds: '1 queen bed', wifi: 'Fast Wi-Fi', desc: 'A cosy room with one queen bed, ideal for a couple.', amenities: ['1 queen bed', 'Air conditioning', 'Fast Wi-Fi', 'Private bathroom with hot shower'] },
+  'Room B': { bathroom: 'Shower and bathtub', beds: '2 single beds', wifi: 'Standard Wi-Fi', desc: 'A room with two single beds, good for two friends or colleagues.', amenities: ['2 single beds', 'Air conditioning', 'Standard Wi-Fi', 'Private bathroom'] },
+  'Room C': { bathroom: 'Shower and bathtub', beds: '1 queen bed and a sofa bed', wifi: 'Fast Wi-Fi', desc: 'A room with extra seating, good for a small group of three.', amenities: ['1 queen bed and a sofa bed', 'Air conditioning', 'Fast Wi-Fi', 'Private bathroom with hot shower'] },
+  'FR1': { bathroom: 'Shower, bathtub and jacuzzi', beds: '2 queen beds', wifi: 'Fast Wi-Fi', desc: 'A family room with two queen beds for up to five guests.', amenities: ['2 queen beds', 'Air conditioning', 'Fast Wi-Fi', 'Private bathroom'] },
+  'FR2': { bathroom: 'Shower only', beds: '1 queen bed and 2 single beds', wifi: 'Fast Wi-Fi', desc: 'A family room with a queen bed and two singles, for up to five guests.', amenities: ['1 queen bed and 2 single beds', 'Air conditioning', 'Fast Wi-Fi', 'Private bathroom'] },
+  'FR3': { bathroom: 'Shower and bathtub', beds: '3 single beds and a sofa bed', wifi: 'Standard Wi-Fi', desc: 'A family room with three singles and a sofa bed, for up to five guests.', amenities: ['3 single beds and a sofa bed', 'Air conditioning', 'Standard Wi-Fi', 'Private bathroom'] },
+  'Event Hall': { bathroom: 'Restroom facilities', beds: 'Not applicable', wifi: 'Fast Wi-Fi', desc: 'An event hall for celebrations and gatherings of up to 30 guests, expandable to 40.', amenities: ['Seating for up to 30 guests', 'Event setup space', 'Fast Wi-Fi'] },
+};
+
+const ROOM_PHOTOS = {
+  'Room A': ['images/roomA.jpg', 'images/bathA.jpg', 'images/balconyA.jpg'],
+  'Room B': ['images/roomB.jpg', 'images/bathB.jpg', 'images/balconyB.jpg'],
+  'Room C': ['images/roomC.jpg', 'images/bathC.jpg', 'images/balconyC.jpg'],
+  'FR1': ['images/room1.jpg', 'images/room2.jpg', 'images/room3.jpg', 'images/bath1.jpg', 'images/balcony1.jpg'],
+  'FR2': ['images/room2_1.jpg', 'images/room2_2.jpg', 'images/bath2.jpg'],
+  'FR3': ['images/room3_1.jpg', 'images/room3_2.jpg', 'images/bath3.jpg'],
+  'Event Hall': ['images/E1.jpg', 'images/E2.jpg', 'images/E3.jpg', 'images/E4.jpg', 'images/E5.jpg'],
+};
+const EXTRA_FEE_TEXT = {
+  std: '\u20B11,000 for a 3rd guest',
+  fam: 'None, the rate covers up to 5 guests',
+  hall: '\u20B1500 per guest above 30, up to 40',
+};
+
+const rmModal = $('roomModal');
+let rmRoom = null;
+function openRoomModal(room) {
+  if (!room) return;
+  rmRoom = room;
+  const detail = ROOM_DETAILS[room.code] || {};
+  const typeInfo = ROOM_INFO[room.type] || {};
+  const info = {
+    desc: detail.desc || typeInfo.desc || '',
+    amenities: detail.amenities || typeInfo.amenities || [],
+  };
+  const photos = ROOM_PHOTOS[room.code] || [];
+  const gallery = photos.length
+    ? photos.map(src => `<img src="${esc(src)}" alt="${esc(room.code)} photo" onerror="this.style.display='none'">`).join('')
+    : [1, 2, 3].map(() => `<div class="slot">${esc(room.code)} photo coming soon</div>`).join('');
+  $('rmKind').textContent = TYPE_NAMES[room.type] || '';
+  $('rmTitle').textContent = room.code;
+  $('rmBody').innerHTML = `
+    <div class="room-gallery">${gallery}</div>
+    <p>${esc(info.desc)}</p>
+    <table class="room-facts">
+      <tr><td>Rate</td><td>${peso(room.rate)} ${room.type === 'hall' ? 'per day' : 'per night'}</td></tr>
+      <tr><td>Beds</td><td>${esc(detail.beds || 'To be confirmed')}</td></tr>
+      <tr><td>Bathroom</td><td>${esc(detail.bathroom || 'To be confirmed')}</td></tr>
+      <tr><td>Wi-Fi</td><td>${esc(detail.wifi || 'To be confirmed')}</td></tr>
+      <tr><td>Base capacity</td><td>${esc(room.base_capacity)} guests</td></tr>
+      <tr><td>Maximum guests</td><td>${esc(room.max_capacity)} guests</td></tr>
+      <tr><td>Extra guest fee</td><td>${esc(EXTRA_FEE_TEXT[room.type] || 'None')}</td></tr>
+      <tr><td>Check-in / check-out</td><td>2:00 PM / 12:00 NN</td></tr>
+    </table>
+    <div class="room-section">Amenities</div>
+    <ul class="room-list">${info.amenities.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+    <div class="room-section">Good to know</div>
+    <ul class="room-list">
+      <li>Smoking is not allowed inside rooms (&#8369;2,000 fine).</li>
+      <li>Quiet hours start at 10:00 PM.</li>
+      <li>Cancelling less than 3 days before check-in is non-refundable.</li>
+    </ul>`;
+  $('rmBody').scrollTop = 0;
+  rmModal.style.display = 'flex';
+}
+function closeRoomModal() { rmModal.style.display = 'none'; }
+$('rmClose').addEventListener('click', closeRoomModal);
+rmModal.addEventListener('click', e => { if (e.target === rmModal) closeRoomModal(); });
+let pendingRoomId = null;
+$('rmBook').addEventListener('click', () => {
+  if (!rmRoom) return;
+  pendingRoomId = rmRoom.id;
+  closeRoomModal();
+  location.hash = '#book';
+  setTimeout(() => { showPage('book'); updateSummary(); }, 30);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rmModal.style.display === 'flex') closeRoomModal(); });
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-room]');
+  if (!a) return;
+  e.preventDefault();
+  openRoomModal(rooms.find(x => String(x.id) === a.dataset.room));
+});
+
+$('searchBtn').addEventListener('click', () => {
+  if ($('sCin').value) $('cin').value = $('sCin').value;
+  if ($('sCout').value) $('cout').value = $('sCout').value;
+  if ($('sRoom').value) $('roomSel').value = $('sRoom').value;
+  location.hash = '#book';
+  setTimeout(() => { showPage('book'); updateSummary(); }, 30);
+});
+
+const cin = $('cin'), cout = $('cout'), pax = $('pax'), roomSel = $('roomSel');
+cin.min = todayStr(); cout.min = todayStr(); $('sCin').min = todayStr(); $('sCout').min = todayStr();
+let availTimer = null;
+
+function selectedRoom() { return rooms.find(r => String(r.id) === roomSel.value) || null; }
+
+function updateSummary() {
+  const room = selectedRoom();
+  const isHall = room && room.type === 'hall';
+  cout.disabled = !!isHall;
+  if (isHall) cout.value = cin.value ? addDays(cin.value, 1) : '';
+  if (!room) { $('summary').style.display = 'none'; $('availMsg').textContent = ''; return; }
+
+  const guests = parseInt(pax.value, 10) || 0;
+  if (guests > room.max_capacity) {
+    $('availMsg').className = 'avail bad';
+    $('availMsg').textContent = `${room.code} allows a maximum of ${room.max_capacity} guests.`;
+    $('summary').style.display = 'none';
+    return;
+  }
+  if (!cin.value || (!isHall && (!cout.value || cout.value <= cin.value))) {
+    $('summary').style.display = 'none';
+    $('availMsg').textContent = '';
+    return;
+  }
+
+  const nights = isHall ? 1 : nightsBetween(cin.value, cout.value);
+  const base = room.rate * nights;
+  let extra = 0;
+  if (room.type === 'std' && guests > room.base_capacity) extra = (guests - room.base_capacity) * 1000 * nights;
+  if (room.type === 'hall' && guests > room.base_capacity) extra = (guests - room.base_capacity) * 500;
+  const total = base + extra;
+  const dp = Math.round(total * 0.30);
+
+  $('sumRoom').textContent = room.code + ' · ' + TYPE_NAMES[room.type];
+  $('sumDates').textContent = cin.value + (isHall ? '' : ' to ' + cout.value);
+  $('sumNights').textContent = nights + (isHall ? ' day' : (nights === 1 ? ' night' : ' nights')) + ' · ' + guests + ' guest' + (guests === 1 ? '' : 's');
+  $('sumBase').textContent = peso(base);
+  $('sumExtra').textContent = peso(extra);
+  $('sumTotal').textContent = peso(total);
+  $('sumDp').textContent = peso(dp);
+  $('sumBal').textContent = peso(total - dp);
+  $('summary').style.display = 'block';
+
+  clearTimeout(availTimer);
+  availTimer = setTimeout(async () => {
+    const { ok, data } = await api(`api/availability.php?room_id=${room.id}&cin=${cin.value}&cout=${isHall ? addDays(cin.value, 1) : cout.value}`);
+    if (!ok) { $('availMsg').className = 'avail bad'; $('availMsg').textContent = 'Could not check these dates.'; return; }
+    $('availMsg').className = 'avail ' + (data.free ? 'ok' : 'bad');
+    $('availMsg').textContent = data.free
+      ? `${room.code} is available for these dates.`
+      : `${room.code} is already booked for these dates. Please choose other dates or another room.`;
+  }, 300);
+}
+[roomSel, cin, cout, pax].forEach(el => el.addEventListener('input', updateSummary));
+[roomSel, cin, cout, pax].forEach(el => el.addEventListener('change', updateSummary));
+
+/* Shows the booking form again after a booking is confirmed */
+function resetBookingView() {
+  if ($('bookConfirm').style.display !== 'block') return;
+  $('bookConfirm').style.display = 'none';
+  $('bookLayout').style.display = '';
+  $('bookErrors').style.display = 'none';
+  $('bookForm').reset();
+}
+$('bookAgain').addEventListener('click', e => {
+  e.preventDefault();
+  resetBookingView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.querySelectorAll('input[name="payMethod"]').forEach(r => r.addEventListener('change', () => {
+  $('gcashBox').style.display = document.querySelector('input[name="payMethod"]:checked').value === 'gcash' ? 'block' : 'none';
+}));
+$('bookForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('bookErrors').style.display = 'none';
+  const method = document.querySelector('input[name="payMethod"]:checked').value;
+  const body = {
+    gname: $('gname').value, gcontact: $('gcontact').value, gemail: $('gemail').value,
+    room_id: roomSel.value, cin: cin.value, cout: cout.value, pax: pax.value,
+    agree: $('agree').checked,
+    payment_option: document.querySelector('input[name="payOpt"]:checked').value,
+    payment_method: method,
+  };
+  if (method === 'gcash') {
+    body.payment_ref = $('gcashRef').value.trim();
+    const file = $('gcashProof').files[0];
+    body.payment_proof = file ? await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }) : '';
+  }
+  const { ok, data } = await postJson('api/book.php', body);
+  if (!ok) {
+    $('bookErrors').innerHTML = (data.errors || ['Something went wrong. Please try again.']).map(m => `<div>${esc(m)}</div>`).join('');
+    $('bookErrors').style.display = 'block';
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+    return;
+  }
+  $('bookLayout').style.display = 'none';
+  $('confRef').textContent = data.reference;
+  $('confText').textContent = data.status === 'Approved'
+    ? `Total ${peso(data.total)}. Paid in full through GCash. Your room is reserved.`
+    : `Total ${peso(data.total)}. Booking Pending. Waiting for the admin to approve your payment.`;
+  const chosenRoom = rooms.find(r => String(r.id) === String($('roomSel').value));
+  const firstPhoto = chosenRoom && ROOM_PHOTOS[chosenRoom.code] ? ROOM_PHOTOS[chosenRoom.code][0] : '';
+  $('confPhoto').src = firstPhoto || '';
+  $('confPhoto').style.display = firstPhoto ? 'block' : 'none';
+  const payNow = body.payment_option === 'full' ? data.total : data.downpayment;
+  $('confDp').textContent = `Pay ${peso(payNow)} now via QR code and include reference ${data.reference}.`;
+  $('bookConfirm').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+async function loadMine() {
+  const { ok, data } = await api('api/mybookings.php');
+  const body = $('mineBody');
+  if (!ok) { body.innerHTML = '<tr><td colspan="9" class="empty">Please sign in to see your stays.</td></tr>'; return; }
+  if (!data.bookings.length) { body.innerHTML = '<tr><td colspan="9" class="empty">You have no stays yet. <a href="#book">Reserve a room</a>.</td></tr>'; return; }
+  body.innerHTML = data.bookings.map(b => {
+    const days = nightsBetween(todayStr(), b.check_in);
+    const warn = days < 3
+      ? 'Cancelling less than 3 days before check-in is non-refundable. Cancel this stay?'
+      : 'Cancel this reservation?';
+    const canCancel = b.status !== 'Cancelled';
+    return `<tr>
+      <td>${esc(b.reference)}</td>
+      <td>${esc(b.room_code)}</td>
+      <td>${esc(b.check_in)}</td>
+      <td>${b.room_type === 'hall' ? '&mdash;' : esc(b.check_out)}</td>
+      <td>${esc(b.guests)}</td>
+      <td>${peso(b.total)}</td>
+      <td>${peso(b.downpayment)}</td>
+      <td><span class="badge ${STATUS_CLASS[b.status]}">${esc(b.status === 'Cancelled' ? (Number(b.refundable) === 1 ? 'Cancelled (refundable)' : 'Cancelled (non-refundable)') : b.status)}</span></td>
+      <td>${canCancel ? `<button class="btn small danger" data-cancel-mine="${b.id}" data-warn="${esc(warn)}" type="button">Cancel</button>` : '&mdash;'}
+        ${b.status === 'Approved' ? `<button class="btn small" data-rate="${b.id}" type="button">Rate your stay</button>` : (b.status === 'Pending' ? `<button class="btn small outline" type="button" disabled title="Available after the admin approves your booking">Rate your stay</button>` : '')}</td>
+    </tr>`;
+  }).join('');
+}
+
+let rateBookingId = null;
+let rateScores = [];
+const RATE_ITEMS = [
+  { sec: 'A. Rooms and Facilities', items: ['The room matched its description', 'The bed and bedding were comfortable', 'The bathroom was clean and working well', 'Wi-Fi and facilities worked as expected'] },
+  { sec: 'B. Service', items: ['Check-in was smooth and friendly', 'Staff responded to requests quickly', 'The staff were polite and helpful', 'The Event Hall setup met our needs (if used)'] },
+  { sec: 'C. Booking and Policies', items: ['The booking process was easy to follow', 'Payment and downpayment were clear', 'The policies were explained clearly', 'The check-out process was smooth'] },
+];
+function rateStars(q, v, mode) {
+  return [1,2,3,4,5].map(n => `<button type="button" class="star ${n <= v ? 'on' : ''}" data-q="${q}" data-v="${n}" ${mode === 'view' ? 'disabled' : ''}>&#9733;</button>`).join('');
+}
+function updateRateTotals() {
+  const filled = rateScores.filter(v => v > 0).length;
+  const total = rateScores.reduce((a, b) => a + b, 0);
+  $('ratePct').textContent = filled === 12 ? `${(total / 75 * 100).toFixed(2)}%` : `${filled} of 12 rated`;
+  $('rateSubmit').disabled = filled !== 12;
+}
+function openRate(id) {
+  rateBookingId = id;
+  rateScores = Array(12).fill(0);
+  let q = 0;
+  $('rateBody').innerHTML = RATE_ITEMS.map(g => `<div class="rate-sec">${esc(g.sec)}</div>` + g.items.map(label => {
+    const i = q++;
+    return `<div class="rate-row"><span>${esc(label)}</span><span>${rateStars(i, 0)}</span></div>`;
+  }).join('')).join('') + `<div class="rate-sec">Comments and suggestions (optional)</div><textarea id="rateComment" rows="3" style="width:100%" placeholder="Tell us how we can improve"></textarea>`;
+  updateRateTotals();
+  $('rateModal').style.display = 'flex';
+}
+$('rateBody').addEventListener('click', e => {
+  const b = e.target.closest('button.star');
+  if (!b) return;
+  const q = Number(b.dataset.q), v = Number(b.dataset.v);
+  rateScores[q] = v;
+  $('rateBody').querySelectorAll('button.star').forEach(btn => {
+    const bq = Number(btn.dataset.q);
+    btn.classList.toggle('on', Number(btn.dataset.v) <= rateScores[bq]);
+  });
+  updateRateTotals();
+});
+$('rateCancel').addEventListener('click', () => { $('rateModal').style.display = 'none'; });
+$('rateModal').addEventListener('click', e => { if (e.target === $('rateModal')) $('rateModal').style.display = 'none'; });
+$('rateSubmit').addEventListener('click', async () => {
+  const comment = ($('rateComment') && $('rateComment').value) || '';
+  const { ok, data } = await postJson('api/rate.php', { booking_id: rateBookingId, scores: rateScores, comment });
+  if (!ok) { alert(data.error || 'Could not save your rating.'); return; }
+  $('rateModal').style.display = 'none';
+  $('mineAlert').textContent = `Thank you! Your rating is ${data.percentage}%.`;
+  $('mineAlert').style.display = 'block';
+  loadMine();
+});
+$('mineBody').addEventListener('click', e => {
+  const r = e.target.closest('button[data-rate]');
+  if (r) openRate(r.dataset.rate);
+});
+
+$('mineBody').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-cancel-mine]');
+  if (!btn) return;
+  if (!confirm(btn.dataset.warn)) return;
+  const { ok, data } = await postJson('api/cancel_booking.php', { id: Number(btn.dataset.cancelMine) });
+  $('mineAlert').className = 'alert ' + (ok ? 'info' : 'error');
+  $('mineAlert').textContent = ok
+    ? (data.refundable ? 'Reservation cancelled (eligible per 3-day policy).' : 'Reservation cancelled (non-refundable: less than 3 days before check-in).')
+    : (data.error || 'Could not cancel this reservation.');
+  $('mineAlert').style.display = 'block';
+  await loadMine();
+});
+
+let adminState = { bookings: [], rooms: [], today: todayStr(), tab: 'overview' };
+
+function setAdminTab(tab) {
+  adminState.tab = tab;
+  document.querySelectorAll('#sideNav button, #adminTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + tab));
+}
+document.querySelectorAll('#sideNav button, #adminTabs button').forEach(b => b.addEventListener('click', () => setAdminTab(b.dataset.tab)));
+$('adminLogout').addEventListener('click', logout);
+
+/* Profile popup: opens from the Profile settings button */
+const profileModal = $('profileModal');
+async function openProfile() {
+  const pr = await api('api/profile.php');
+  const p = (pr.data && pr.data.profile) || {};
+  adminPrefs = { name: p.full_name || '', email: p.email || '', phone: p.phone || '' };
+  $('setName').value = adminPrefs.name;
+  $('setEmail').value = adminPrefs.email;
+  $('setPhone').value = adminPrefs.phone;
+  $('sideMenuEmail').textContent = adminPrefs.email || '';
+  $('setSaved').textContent = '';
+  profileModal.style.display = 'flex';
+  $('setName').focus();
+}
+function closeProfile() { profileModal.style.display = 'none'; }
+$('profileBtn').addEventListener('click', openProfile);
+$('profileCancel').addEventListener('click', closeProfile);
+profileModal.addEventListener('click', e => { if (e.target === profileModal) closeProfile(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && profileModal.style.display === 'flex') closeProfile(); });
+
+/* Personal settings (saved on this device) */
+const PREFS_KEY = 'bvAdminPrefs';
+let adminPrefs = {};
+let adminUsername = null;
+let adminFirstLoadDone = false;
+function loadPrefsFor(username) {
+  try { return JSON.parse(localStorage.getItem(PREFS_KEY + ':' + username)) || {}; } catch (e) { return {}; }
+}
+$('settingsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = { name: $('setName').value.trim(), email: $('setEmail').value.trim(), phone: $('setPhone').value.trim() };
+  const { ok, data } = await postJson('api/profile.php', body);
+  if (!ok) { $('setSaved').className = 'alert error'; $('setSaved').textContent = (data.errors && data.errors[0]) || 'Could not save.'; return; }
+  adminPrefs = body;
+  $('setSaved').className = 'avail ok';
+  $('setSaved').textContent = 'Saved.';
+  showAdminIdentity(adminUsername);
+  setTimeout(() => { $('setSaved').textContent = ''; }, 2500);
+});
+
+/* Terms popup: must scroll to the end before "I have read and agree" works */
+const termsModal = $('termsModal'), termsBody = $('termsBody'), termsAgree = $('termsAgree');
+let termsRead = false;
+let termsConfirmed = false;
+let pendingForm = null;
+function refreshTermsButton() {
+  const atEnd = termsBody.scrollTop + termsBody.clientHeight >= termsBody.scrollHeight - 8;
+  termsAgree.disabled = !atEnd;
+  $('termsHint').textContent = atEnd ? 'Thank you for reading.' : 'Scroll to the bottom to continue.';
+}
+function openTerms(e) {
+  if (e) e.preventDefault();
+  termsModal.style.display = 'flex';
+  termsBody.scrollTop = 0;
+  refreshTermsButton();
+}
+function closeTerms() { termsModal.style.display = 'none'; }
+document.querySelectorAll('.open-terms').forEach(a => a.addEventListener('click', openTerms));
+termsBody.addEventListener('scroll', refreshTermsButton);
+$('termsClose').addEventListener('click', closeTerms);
+termsAgree.addEventListener('click', () => {
+  termsRead = true;
+  termsConfirmed = true;
+  $('agree').checked = true;
+  closeTerms();
+  if (pendingForm) { const f = pendingForm; pendingForm = null; f.requestSubmit(); }
+});
+termsModal.addEventListener('click', e => { if (e.target === termsModal) closeTerms(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && termsModal.style.display === 'flex') closeTerms(); });
+$('agree').addEventListener('change', () => {
+  if ($('agree').checked && !termsRead) { $('agree').checked = false; openTerms(); }
+});
+
+/* Guest sign-up only: the terms popup shows when a NEW account is created. Sign-in does not show it. */
+[$('registerForm')].forEach(form => {
+  form.addEventListener('submit', e => {
+    if (termsConfirmed) { termsConfirmed = false; return; }
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    pendingForm = form;
+    openTerms();
+  }, true);
+});
+
+function bookingRows(list, withActions) {
+  if (!list.length) return `<tr><td colspan="${withActions ? 8 : 7}" class="empty">No reservations yet.</td></tr>`;
+  return list.map(b => {
+    const days = nightsBetween(adminState.today, b.check_in);
+    const warn = days < 3 ? 'This cancellation is less than 3 days before check-in, so it is non-refundable. Continue?' : 'Cancel this booking?';
+    const actions = withActions ? `<td><div class="row-actions">
+      ${b.status === 'Pending' ? `<button class="btn small" data-act="approve" data-id="${b.id}" type="button">Approve</button>` : ''}
+      ${b.status !== 'Cancelled' ? `<button class="btn small danger" data-act="cancel" data-id="${b.id}" data-warn="${esc(warn)}" type="button">Cancel</button>` : ''}
+    </div></td>` : '';
+    return `<tr>
+      <td>${esc(b.reference)}<small>${esc(b.guest_name)}</small></td>
+      <td>${esc(b.room_code)}</td><td>${esc(b.check_in)}</td><td>${esc(b.check_out)}</td>
+      <td>${esc(b.guests)}</td><td>${peso(b.total)}</td>
+      <td><span class="badge ${STATUS_CLASS[b.status]}">${esc(b.status)}</span></td>${actions}</tr>`;
+  }).join('');
+}
+
+function renderAdmin() {
+  const list = adminState.bookings;
+  const count = s => list.filter(b => b.status === s).length;
+  const approved = list.filter(b => b.status === 'Approved');
+  const revenue = approved.reduce((s, b) => s + Number(b.total), 0);
+  const downpaid = approved.reduce((s, b) => s + Math.round(Number(b.total) * 0.3), 0);
+
+  $('todayText').textContent = 'Here is what is happening today, ' + adminState.today + '.';
+  $('statCards').innerHTML = `
+    <div class="stat"><div class="label">Total bookings</div><div class="num">${list.length}</div></div>
+    <div class="stat"><div class="label">Pending approval</div><div class="num">${count('Pending')}</div></div>
+    <div class="stat"><div class="label">Approved</div><div class="num">${count('Approved')}</div></div>
+    <div class="stat"><div class="label">Approved revenue</div><div class="num">${peso(revenue)}</div></div>`;
+
+  const tableHead = withActions => `<thead><tr><th>Reference / guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Total</th><th>Status</th>${withActions ? '<th>Actions</th>' : ''}</tr></thead>`;
+  $('overviewTable').innerHTML = `<table>${tableHead(false)}<tbody>${bookingRows(list.slice(0, 6), false)}</tbody></table>`;
+  $('resTable').innerHTML = `<table>${tableHead(true)}<tbody>${bookingRows(list, true)}</tbody></table>`;
+
+  const t = adminState.today;
+  const upcomingFor = r => list
+    .filter(b => b.room_code === r.code && b.status !== 'Cancelled' && b.check_out > t)
+    .sort((a, b) => (a.check_in < b.check_in ? -1 : 1));
+  $('availTable').innerHTML = `<table>
+    <thead><tr><th>Room / facility</th><th>Type</th><th>Status today</th><th>Guest today</th><th>Upcoming bookings</th></tr></thead>
+    <tbody>${adminState.rooms.map(r => {
+      const mine = list.filter(b => b.room_code === r.code && b.status !== 'Cancelled' && t >= b.check_in && t < b.check_out);
+      const current = mine.find(b => b.status === 'Approved');
+      const pending = mine.find(b => b.status === 'Pending');
+      const status = current ? 'Occupied' : pending ? 'Held (awaiting approval)' : 'Available';
+      const next = upcomingFor(r).slice(0, 3).map(b => `${esc(b.check_in)} to ${esc(b.check_out)} &middot; ${esc(b.guest_name)} (${esc(b.status)})`).join('<br>');
+      return `<tr><td>${esc(r.code)}</td><td>${TYPE_NAMES[r.type]}</td><td>${status}</td><td>${current ? esc(current.guest_name) : '&mdash;'}</td><td>${next || 'None'}</td></tr>`;
+    }).join('')}</tbody></table>`;
+
+  $('reportCards').innerHTML = `
+    <div class="stat"><div class="label">Total bookings</div><div class="num">${list.length}</div></div>
+    <div class="stat"><div class="label">Approved</div><div class="num">${count('Approved')}</div></div>
+    <div class="stat"><div class="label">Pending</div><div class="num">${count('Pending')}</div></div>
+    <div class="stat"><div class="label">Cancelled</div><div class="num">${count('Cancelled')}</div></div>
+    <div class="stat"><div class="label">Approved revenue</div><div class="num">${peso(revenue)}</div></div>
+    <div class="stat"><div class="label">Downpayments collected</div><div class="num">${peso(downpaid)}</div></div>`;
+
+  renderPayments();
+}
+
+let payList = 'full';
+function roomThumb(code) {
+  const first = ROOM_PHOTOS[code] && ROOM_PHOTOS[code][0];
+  return first ? `<img src="${esc(first)}" alt="${esc(code)}" style="width:56px;height:40px;object-fit:cover;display:block;margin-bottom:4px" onerror="this.style.display='none'">` : '';
+}
+function renderPayments() {
+  if (payList === 'gcash') {
+    const dashG = '&mdash;';
+    const g = adminState.bookings.filter(b => b.payment_method === 'gcash');
+    $('payCards').innerHTML = `<div class="stat"><div class="label">GCash payments</div><div class="num">${g.length}</div></div>`;
+    $('payTable').innerHTML = `<table>
+      <thead><tr><th>Guest</th><th>Booking</th><th>GCash reference</th><th>Option</th><th>Status</th><th>Screenshot</th></tr></thead>
+      <tbody>${g.length ? g.map(b => `<tr>
+        <td>${esc(b.guest_name)}</td><td>${esc(b.reference)}</td><td>${esc(b.payment_ref || dashG)}</td>
+        <td>${b.payment_option === 'full' ? 'Full payment' : 'Downpayment'}</td><td>${esc(b.status)}</td>
+        <td>${b.payment_proof ? `<a href="uploads/${esc(b.payment_proof)}" target="_blank" rel="noopener" title="Open the full screenshot"><img src="uploads/${esc(b.payment_proof)}" alt="Payment screenshot" style="width:110px;max-height:150px;object-fit:contain;border:1px solid var(--line);background:#fff;display:block"></a>` : dashG}</td>
+      </tr>`).join('') : '<tr><td colspan="6">No GCash payments yet.</td></tr>'}</tbody></table>`;
+    return;
+  }
+  const want = payList === 'full' ? 'full' : 'downpayment';
+  const rows = adminState.bookings.filter(b => b.status === 'Approved' && b.payment_paid_as === want);
+  const dash = '&mdash;';
+  if (payList === 'full') {
+    const total = rows.reduce((s, b) => s + Number(b.total), 0);
+    $('payCards').innerHTML = `
+      <div class="stat"><div class="label">Fully paid bookings</div><div class="num">${rows.length}</div></div>
+      <div class="stat"><div class="label">Total received</div><div class="num">${peso(total)}</div></div>`;
+    $('payTable').innerHTML = `<table>
+      <thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Date paid</th><th>Total paid</th></tr></thead>
+      <tbody>${rows.length ? rows.map(b => `<tr>
+        <td>${roomThumb(b.room_code)}${esc(b.guest_name)}<small>${esc(b.reference)}</small><br><span class="pay-stamp full">Paid in full</span></td>
+        <td>${esc(b.room_code)}</td><td>${esc(b.check_in)}</td>
+        <td>${b.payment_date ? esc(b.payment_date) : dash}</td>
+        <td>${peso(b.total)}</td>
+      </tr>`).join('') : '<tr><td colspan="5" class="empty">No fully paid bookings yet.</td></tr>'}</tbody></table>`;
+  } else {
+    const down = rows.reduce((s, b) => s + Number(b.downpayment), 0);
+    const balance = rows.reduce((s, b) => s + (Number(b.total) - Number(b.downpayment)), 0);
+    $('payCards').innerHTML = `
+      <div class="stat"><div class="label">Downpayment bookings</div><div class="num">${rows.length}</div></div>
+      <div class="stat"><div class="label">Downpayments received</div><div class="num">${peso(down)}</div></div>
+      <div class="stat"><div class="label">Balance due at check-in</div><div class="num">${peso(balance)}</div></div>`;
+    $('payTable').innerHTML = `<table>
+      <thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Date paid</th><th>Downpayment paid</th><th>Balance due</th></tr></thead>
+      <tbody>${rows.length ? rows.map(b => `<tr>
+        <td>${roomThumb(b.room_code)}${esc(b.guest_name)}<small>${esc(b.reference)}</small><br><span class="pay-stamp down">Downpayment received</span></td>
+        <td>${esc(b.room_code)}</td><td>${esc(b.check_in)}</td>
+        <td>${b.payment_date ? esc(b.payment_date) : dash}</td>
+        <td>${peso(b.downpayment)}</td><td>${peso(Number(b.total) - Number(b.downpayment))}</td>
+      </tr>`).join('') : '<tr><td colspan="6" class="empty">No downpayment bookings yet.</td></tr>'}</tbody></table>`;
+  }
+}
+document.querySelectorAll('.pay-tabs button').forEach(btn => btn.addEventListener('click', () => {
+  payList = btn.dataset.paylist;
+  document.querySelectorAll('.pay-tabs button').forEach(x => x.classList.toggle('on', x === btn));
+  renderPayments();
+}));
+
+let adminVips = [];
+let adminRatings = [];
+let adminRooms = [];
+async function loadRoomsAdmin() {
+  const { data } = await api('api/rooms_admin.php');
+  adminRooms = data.rooms || [];
+  renderRoomsAdmin();
+}
+function renderRoomsAdmin() {
+  const statuses = ['Available', 'Maintenance', 'Occupied'];
+  $('roomsTable').innerHTML = `<table><thead><tr><th>Room</th><th>Type</th><th>Price (₱)</th><th>Status</th><th>VIP only</th><th></th></tr></thead><tbody>${adminRooms.map(r => `<tr><td>${esc(r.code)}</td><td>${esc(r.type)}</td><td><input type="number" min="0" value="${esc(r.rate)}" data-rate-for="${r.id}" style="width:120px"></td><td><select data-status-for="${r.id}">${statuses.map(st => `<option ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></td><td><input type="checkbox" data-vip-for="${r.id}" ${Number(r.vip_only) === 1 ? 'checked' : ''}></td><td><button class="btn small" data-save-room="${r.id}" type="button">Save</button></td></tr>`).join('')}</tbody></table>`;
+}
+$('roomsTable').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-save-room]');
+  if (!b) return;
+  const id = b.dataset.saveRoom;
+  const rate = $('roomsTable').querySelector(`input[data-rate-for="${id}"]`).value;
+  const status = $('roomsTable').querySelector(`select[data-status-for="${id}"]`).value;
+  const vip = $('roomsTable').querySelector(`input[data-vip-for="${id}"]`).checked;
+  const { ok, data } = await postJson('api/rooms_admin.php', { id: Number(id), rate: Number(rate), status, vip_only: vip });
+  if (!ok) { alert(data.error || 'Could not save this room.'); return; }
+  alert('Room saved.');
+  await loadRoomsAdmin();
+});
+let adminAccounts = [];
+function renderAdmins() {
+  $('adminTable').innerHTML = `<table><thead><tr><th>Name</th><th>Username</th><th>Status</th><th>Action</th></tr></thead><tbody>${adminAccounts.length ? adminAccounts.map(a => `<tr><td>${esc(a.full_name || '')}${a.is_self ? ' <small>(you)</small>' : ''}</td><td>${esc(a.username || '')}</td><td>${Number(a.is_active) === 1 ? '<span class="badge b-approved">Active</span>' : '<span class="badge b-pending">Inactive</span>'}</td><td>${Number(a.is_active) === 1 ? (a.is_self ? '&mdash;' : `<button class="btn small danger" data-admin-id="${a.id}" data-to="deactivate" type="button">Deactivate</button>`) : `<button class="btn small" data-admin-id="${a.id}" data-to="reactivate" type="button">Reactivate</button>`}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">No admin accounts yet.</td></tr>'}</tbody></table>`;
+}
+$('adminTable').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-admin-id]');
+  if (!b) return;
+  const to = b.dataset.to;
+  if (to === 'deactivate' && !confirm('Deactivate this admin account? They will not be able to sign in until it is reactivated.')) return;
+  const { ok, data } = await postJson('api/admin_status.php', { id: Number(b.dataset.adminId), action: to });
+  if (!ok) { alert(data.error || 'Could not update this account.'); return; }
+  await loadAdmin();
+});
+function showAdminIdentity(fallback) {
+  const name = adminPrefs.name || fallback || 'Staff';
+  $('adminWho').textContent = 'Signed in as ' + name;
+  $('adminAvatar').textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'BV';
+}
+function renderCancels() {
+  const rows = adminState.bookings.filter(b => b.status === 'Cancelled');
+  $('cancelTable').innerHTML = `<table><thead><tr><th>Reference</th><th>Guest</th><th>Room</th><th>Dates</th><th>Refundable</th></tr></thead><tbody>${rows.length ? rows.map(b => `<tr><td>${esc(b.reference)}</td><td>${esc(b.guest_name)}</td><td>${esc(b.room_code)}</td><td>${esc(b.check_in)} to ${esc(b.check_out)}</td><td>${Number(b.refundable) === 1 ? 'Yes' : 'No (less than 3 days)'}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No cancellations yet.</td></tr>'}</tbody></table>`;
+}
+function renderRatings() {
+  $('ratingTable').innerHTML = `<table><thead><tr><th>Rank</th><th>Guest</th><th>Room</th><th>Percentage</th><th>Date</th><th>Comment</th><th></th></tr></thead><tbody>${adminRatings.length ? adminRatings.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.display_name || 'Guest')}</td><td>${esc(r.room_code)}</td><td><strong>${esc(r.percentage)}%</strong></td><td>${esc(String(r.created_at).slice(0, 10))}</td><td>${esc((r.comment || '').slice(0, 60))}</td><td><button class="btn small outline" data-rv="${r.id}" type="button">View</button></td></tr>`).join('') : '<tr><td colspan="6" class="empty">No ratings yet.</td></tr>'}</tbody></table>`;
+}
+$('ratingTable').addEventListener('click', e => {
+  const b = e.target.closest('button[data-rv]');
+  if (!b) return;
+  const r = adminRatings.find(x => String(x.id) === b.dataset.rv);
+  if (!r) return;
+  const scores = String(r.scores).split(',').map(Number);
+  $('rdKicker').textContent = `${r.room_code} · ${r.percentage}%`;
+  $('rdTitle').textContent = `Total ${r.total_score} of 75`;
+  let q = 0;
+  $('rdBody').innerHTML = RATE_ITEMS.map(g => `<div class="rate-sec">${esc(g.sec)}</div>` + g.items.map(label => {
+    const i = q++;
+    return `<div class="rate-row"><span>${esc(label)}</span><span>${rateStars(i, scores[i] || 0, 'view')}</span></div>`;
+  }).join('')).join('') + `<div class="rate-sec">Comment</div><p>${esc(r.comment || 'No comment.')}</p>`;
+  $('rdModal').style.display = 'flex';
+});
+$('rdClose').addEventListener('click', () => { $('rdModal').style.display = 'none'; });
+$('rdModal').addEventListener('click', e => { if (e.target === $('rdModal')) $('rdModal').style.display = 'none'; });
+function renderVips() {
+  $('vipTable').innerHTML = `<table><thead><tr><th>Name</th><th>Email</th><th>Contact</th><th>Payment reference</th></tr></thead><tbody>${adminVips.length ? adminVips.map(v => `<tr><td>${esc(v.full_name)}</td><td>${esc(v.email)}</td><td>${esc(v.vip_contact || '')}</td><td>${esc(v.vip_payment_ref || '')}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">No VIP members yet.</td></tr>'}</tbody></table>`;
+}
+
+async function loadAdmin() {
+  const { ok, data } = await api('api/bookings.php');
+  if (!ok) { showScreen('login'); setAuthMode('login'); showLoginError('Please sign in with an authorized staff account.'); return; }
+  adminState = { bookings: data.bookings, rooms: data.rooms, today: data.today, tab: adminState.tab };
+  if (data.user && data.user !== adminUsername) {
+    adminUsername = data.user;
+    adminPrefs = loadPrefsFor(adminUsername);
+    $('setName').value = adminPrefs.name || '';
+  }
+  showAdminIdentity(data.user);
+  const vipRes = await api('api/vip_list.php');
+  adminVips = vipRes.data.vips || [];
+  renderVips();
+  const accRes = await api('api/admin_accounts.php');
+  adminAccounts = accRes.data.admins || [];
+  renderAdmins();
+  await loadRoomsAdmin();
+  const pr = await api('api/profile.php');
+  if (pr.data && pr.data.profile) {
+    adminPrefs = { name: pr.data.profile.full_name || '', email: pr.data.profile.email || '', phone: pr.data.profile.phone || '' };
+    $('setName').value = adminPrefs.name;
+    $('setEmail').value = adminPrefs.email;
+    $('setPhone').value = adminPrefs.phone;
+    $('sideMenuEmail').textContent = adminPrefs.email || '';
+    showAdminIdentity(adminUsername || pr.data.profile.username);
+  }
+  const rateRes = await api('api/ratings_list.php');
+  adminRatings = rateRes.data.ratings || [];
+  renderRatings();
+  renderCancels();
+  renderAdmin();
+  setAdminTab(adminState.tab || 'overview');
+}
+
+let pendingAct = null;
+function bookingById(id) { return adminState.bookings.find(b => String(b.id) === String(id)); }
+$('resTable').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const b = bookingById(btn.dataset.id);
+  if (!b) return;
+  pendingAct = { id: Number(b.id), action: btn.dataset.act };
+  if (btn.dataset.act === 'approve') {
+    $('apTitle').textContent = 'Approve booking ' + b.reference;
+    $('apBody').innerHTML = `
+      <table class="room-facts">
+        <tr><td>Guest</td><td>${esc(b.guest_name)}</td></tr>
+        <tr><td>Room</td><td>${esc(b.room_code)}</td></tr>
+        <tr><td>Dates</td><td>${esc(b.check_in)} to ${esc(b.check_out)}</td></tr>
+        <tr><td>Total</td><td>${peso(b.total)}</td></tr>
+        <tr><td>Payment</td><td>${esc(b.payment_method || 'cash')} &middot; ${esc(b.payment_option)}</td></tr>
+        <tr><td>GCash reference</td><td>${esc(b.payment_ref || 'None')}</td></tr>
+      </table>
+      ${b.payment_proof ? `<img src="uploads/${esc(b.payment_proof)}" alt="Payment screenshot" style="width:100%;max-height:360px;object-fit:contain;margin-top:12px;border:1px solid var(--line)">` : '<p class="hint">No payment screenshot (cash booking).</p>'}`;
+    $('apConfirm').textContent = 'Approve';
+  } else {
+    $('apTitle').textContent = 'Cancel booking ' + b.reference;
+    $('apBody').innerHTML = `<p>Tell the guest why this booking is cancelled. The guest will see this reason.</p><textarea id="apReason" rows="3" style="width:100%" placeholder="Reason for cancellation"></textarea><p class="hint">Cancellations less than 3 days before check-in are non-refundable.</p>`;
+    $('apConfirm').textContent = 'Cancel booking';
+  }
+  $('apModal').style.display = 'flex';
+});
+$('apCancel').addEventListener('click', () => { $('apModal').style.display = 'none'; });
+$('apConfirm').addEventListener('click', async () => {
+  if (!pendingAct) return;
+  const body = { id: pendingAct.id, action: pendingAct.action };
+  if (pendingAct.action === 'cancel') {
+    body.reason = ($('apReason') && $('apReason').value.trim()) || '';
+    if (!body.reason) { alert('Please enter the reason for the cancellation.'); return; }
+  }
+  const { ok, data } = await postJson('api/action.php', body);
+  if (!ok) { alert(data.error || 'Could not update this booking.'); return; }
+  $('apModal').style.display = 'none';
+  pendingAct = null;
+  await loadAdmin();
+});
+
+setAuthMode('login');
+boot();
+</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('.pw-toggle');if(!b)return;const i=b.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?'&#128584;':'&#128065;';});</script>
+
+<script>
+// Reports download: Excel (CSV from the server) or PDF (printable page built from the data already on screen).
+const REPORT_TITLES = { bookings: 'Bookings', payments: 'Payments', cancellations: 'Cancellations', ratings: 'Ratings' };
+function reportRows(type) {
+  const all = adminState.bookings || [];
+  if (type === 'bookings') return {
+    cols: ['Reference', 'Guest', 'Room', 'Check-in', 'Check-out', 'Guests', 'Total', 'Status'],
+    rows: all.map(b => [b.reference, b.guest_name, b.room_code, b.check_in, b.check_out, b.guests, peso(b.total), b.status])
+  };
+  if (type === 'payments') return {
+    cols: ['Reference', 'Guest', 'Room', 'Total', 'Downpayment', 'Paid as', 'Date paid', 'Method', 'GCash reference'],
+    rows: all.filter(b => b.status === 'Approved').map(b => [b.reference, b.guest_name, b.room_code, peso(b.total), peso(b.downpayment), b.payment_paid_as || '', b.payment_date || '', b.payment_method || '', b.payment_ref || ''])
+  };
+  if (type === 'cancellations') return {
+    cols: ['Reference', 'Guest', 'Room', 'Check-in', 'Refundable', 'Reason'],
+    rows: all.filter(b => b.status === 'Cancelled').map(b => [b.reference, b.guest_name, b.room_code, b.check_in, Number(b.refundable) ? 'Yes' : 'No', b.cancel_reason || ''])
+  };
+  return {
+    cols: ['Guest', 'Room', 'Percentage', 'Comment', 'Date'],
+    rows: (adminRatings || []).map(r => [r.display_name || 'Guest', r.room_code, r.percentage + '%', r.comment || '', r.created_at])
+  };
+}
+$('repExcel').addEventListener('click', () => {
+  window.location.href = 'api/export.php?type=' + encodeURIComponent($('repType').value);
+});
+$('repPdf').addEventListener('click', () => {
+  const type = $('repType').value;
+  const data = reportRows(type);
+  const w = window.open('', '_blank');
+  if (!w) { alert('Please allow pop-ups to open the PDF report.'); return; }
+  const head = data.cols.map(c => `<th>${esc(c)}</th>`).join('');
+  const body = data.rows.length
+    ? data.rows.map(r => `<tr>${r.map(v => `<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')
+    : `<tr><td colspan="${data.cols.length}">No records yet.</td></tr>`;
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Bella Vista ${REPORT_TITLES[type]} report</title>
+    <style>body{font-family:Arial,sans-serif;color:#1d2a26;margin:28px}h1{font-family:Georgia,serif;color:#243F38;margin:0}
+    .sub{color:#8C6B2F;letter-spacing:.08em;font-size:12px;margin:4px 0 18px}table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{border:1px solid #DCD8CB;padding:6px 8px;text-align:left;vertical-align:top}th{background:#E8EEE4}
+    @media print{body{margin:12mm}}</style></head><body>
+    <h1>Bella Vista Hotel &amp; Events Place</h1>
+    <div class="sub">${REPORT_TITLES[type].toUpperCase()} REPORT &middot; ${new Date().toLocaleDateString('en-PH')}</div>
+    <table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
+    <script>window.onload = () => window.print();<\/script></body></html>`);
+  w.document.close();
+});
+</script>
+</body>
+</html>
